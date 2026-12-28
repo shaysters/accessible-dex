@@ -4,7 +4,7 @@ using System.Windows.Forms.Automation;
 using Onj.SignedUpdater;
 using Timer = System.Windows.Forms.Timer;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>What the main window works with. Tests pass stand-ins.</summary>
 internal sealed record AppServices(Dex Dex, Dictionary<int, Description> Descriptions, Collection Collection, JsonStore<Settings> Settings, Media Media, ICryPlayer Player, Random Random, string UserFolder, IUpdates Updates);

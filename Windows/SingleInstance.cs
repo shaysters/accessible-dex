@@ -7,7 +7,7 @@ using System.Security.Principal;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal sealed class SingleInstance : IDisposable
 {
@@ -24,7 +24,7 @@ internal sealed class SingleInstance : IDisposable
         using var process = Process.GetCurrentProcess();
         // Portable copies in separate folders own separate preferences and windows.
         string scope = $"{identity.User?.Value}|{process.SessionId}|{AppContext.BaseDirectory.ToUpperInvariant()}";
-        name = "DexForAll-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(scope)));
+        name = "AccessibleDex-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(scope)));
         mutex = new(false, @"Local\" + name);
     }
 

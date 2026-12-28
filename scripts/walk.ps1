@@ -1,6 +1,6 @@
 # Opens the built app on its own hidden desktop with a fresh copy, writes down what a screen reader would be told and takes pictures of the window.
 # It never comes to the front, never gets the keyboard, never makes a sound and is always closed at the end.
-param([string]$App = "$PSScriptRoot\..\publish\DexForAll", [string]$Work = "$env:LOCALAPPDATA\Temp\DexForAllWalk", [int]$Look = 1, [int]$Text = 0, [string]$Start = 'Bulbasaur', [switch]$Inside)
+param([string]$App = "$PSScriptRoot\..\publish\AccessibleDex", [string]$Work = "$env:LOCALAPPDATA\Temp\AccessibleDexWalk", [int]$Look = 1, [int]$Text = 0, [string]$Start = 'Bulbasaur', [switch]$Inside)
 if (-not $Inside) {
     . "$PSScriptRoot\hidden-desktop.ps1"
     if (Test-Path $Work) { Remove-Item $Work -Recurse -Force -ErrorAction Stop }
@@ -39,9 +39,9 @@ function Write-Tree($element, $depth) {
     }
 }
 function Get-Named($root, $name, $type) { $root.FindFirst('Descendants', (New-Object Windows.Automation.AndCondition (New-Object Windows.Automation.PropertyCondition $A::NameProperty, $name), (New-Object Windows.Automation.PropertyCondition $A::ControlTypeProperty, $type))) }
-$running = Start-Process "$Work\DexForAll.exe" -PassThru
+$running = Start-Process "$Work\AccessibleDex.exe" -PassThru
 try {
-    foreach ($try in 1..60) { $main = $A::RootElement.FindFirst('Children', (New-Object Windows.Automation.PropertyCondition $A::NameProperty, 'Dex for All')); if ($main) { break }; Start-Sleep -Milliseconds 250 }
+    foreach ($try in 1..60) { $main = $A::RootElement.FindFirst('Children', (New-Object Windows.Automation.PropertyCondition $A::NameProperty, 'Accessible Dex')); if ($main) { break }; Start-Sleep -Milliseconds 250 }
     if (-not $main) { throw 'The window did not open' }
     $T = [Windows.Automation.ControlType]
     (Get-Named $main 'Search by name or number' $T::Edit).GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($Start)

@@ -1,6 +1,6 @@
 using System.Windows.Media;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal interface ICryPlayer : IDisposable
 {
@@ -21,7 +21,7 @@ internal sealed class CryPlayer : ICryPlayer
         Stop();
         if (Path.GetExtension(file) == ".ogg")
         {
-            string path = Path.Combine(Path.GetTempPath(), "DexForAll-" + Guid.NewGuid().ToString("N") + ".wav");
+            string path = Path.Combine(Path.GetTempPath(), "AccessibleDex-" + Guid.NewGuid().ToString("N") + ".wav");
             File.WriteAllBytes(path, Sound.WavFromOgg(File.ReadAllBytes(file)));
             file = temporary = path;
         }

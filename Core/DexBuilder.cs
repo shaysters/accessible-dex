@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Turns PokéAPI's tables into the app's own data. Used when the app is made and when it looks for new Pokémon.</summary>
 internal sealed class DexBuilder

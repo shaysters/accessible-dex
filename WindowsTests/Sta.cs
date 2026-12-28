@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.ExceptionServices;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Runs a test the way the app runs: on one window thread with a message loop. Fails after 30 seconds instead of hanging.</summary>
 internal static class Sta

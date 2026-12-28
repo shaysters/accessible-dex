@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal sealed record Description(string Short, string Full);
 

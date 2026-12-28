@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal sealed record DexEntry(string[] Games, string Text);
 internal sealed record DownloadProgress(int Done, int All, int Failed);
@@ -21,7 +21,7 @@ internal sealed class Media
         this.dex = dex;
         client = new(handler ?? new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All, ConnectTimeout = TimeSpan.FromSeconds(15) })
         { Timeout = TimeSpan.FromSeconds(60), MaxResponseContentBufferSize = 64 * 1024 * 1024 };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd($"DexForAll/{AppInfo.Version}");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"AccessibleDex/{AppInfo.Version}");
     }
 
     /// <returns>The picture file, or null when there is no picture.</returns>

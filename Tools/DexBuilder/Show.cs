@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Prints pages and every wording for how a Pokémon evolves, to be read through.</summary>
 internal static class Show

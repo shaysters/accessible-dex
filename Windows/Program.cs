@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal static class Program
 {

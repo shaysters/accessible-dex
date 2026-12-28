@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal sealed class TypeAheadListBox : ListBox
 {

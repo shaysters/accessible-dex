@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>A type in its well-known colour, always with its name, in black or white, whichever is easier to read.</summary>
 internal sealed class TypeBadge : Label

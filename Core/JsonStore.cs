@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>One saved file. A file that cannot be read is left alone and never written over.</summary>
 internal sealed class JsonStore<T> where T : class

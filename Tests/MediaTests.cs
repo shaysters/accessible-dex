@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.Json;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 public sealed class MediaTests : IDisposable
 {

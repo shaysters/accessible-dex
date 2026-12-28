@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 public class DexTests
 {

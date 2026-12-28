@@ -1,11 +1,11 @@
 using System.Collections.Concurrent;
 using System.Net;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal sealed class TempFolder : IDisposable
 {
-    internal string Path { get; } = Directory.CreateTempSubdirectory("DexForAllTest").FullName;
+    internal string Path { get; } = Directory.CreateTempSubdirectory("AccessibleDexTest").FullName;
     public void Dispose() => Directory.Delete(Path, true);
 }
 

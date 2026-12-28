@@ -1,5 +1,5 @@
 using System.Text.Json;
-using DexForAll;
+using AccessibleDex;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Tries the real download of everything into a folder.
 if (args[0] == "download")

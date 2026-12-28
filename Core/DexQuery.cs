@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal enum Group { All, Legendary, Mythical, LegendaryOrMythical, Baby, Mega, Gigantamax, Regional }
 internal enum MarkFilter { All, Seen, Caught, Favourite, NotSeen, NotCaught }

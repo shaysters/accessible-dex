@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Onj.SignedUpdater;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Answers requests matched by part of the address.</summary>
 internal sealed class PageWeb : HttpMessageHandler
@@ -29,7 +29,7 @@ public sealed class UpdateTests : IDisposable
     private static readonly string PublicKey = SigningKeys.ExportXml(Key, false);
     private const string Page = "https://github.com/someone/app/releases/download/";
 
-    private readonly string folder = Directory.CreateTempSubdirectory("dexforall-update").FullName;
+    private readonly string folder = Directory.CreateTempSubdirectory("accessibledex-update").FullName;
     private readonly List<ProcessStartInfo> launched = [];
     private string Target => Path.Combine(folder, "app");
     private string Root => Path.Combine(folder, "updates");
@@ -50,15 +50,15 @@ public sealed class UpdateTests : IDisposable
     private static void Write(string to, string version, params string[] extra)
     {
         Directory.CreateDirectory(to);
-        foreach (string name in extra.Concat(["DexForAll.exe", "DexForAll.dll", "DexForAll.Core.dll"])) File.WriteAllText(Path.Combine(to, name), version);
+        foreach (string name in extra.Concat(["AccessibleDex.exe", "AccessibleDex.dll", "AccessibleDex.Core.dll"])) File.WriteAllText(Path.Combine(to, name), version);
     }
 
     private PageWeb Published(string version, RSA? key = null, Action<string>? change = null, bool preview = false, params string[] extra)
     {
-        string from = Path.Combine(folder, "files-" + version), name = $"DexForAll-Windows-x64-{version}.zip", zip = Path.Combine(folder, name);
+        string from = Path.Combine(folder, "files-" + version), name = $"AccessibleDex-Windows-x64-{version}.zip", zip = Path.Combine(folder, name);
         Write(from, version, extra);
         ZipFile.CreateFromDirectory(from, zip);
-        var signed = PackageSigner.Sign(zip, "DexForAll", "windows-x64", Version.Parse(version), key ?? Key, AppUpdate.Policy(PublicKey));
+        var signed = PackageSigner.Sign(zip, "AccessibleDex", "windows-x64", Version.Parse(version), key ?? Key, AppUpdate.Policy(PublicKey));
         long size = new FileInfo(zip).Length;
         change?.Invoke(zip);
         byte[] package = File.ReadAllBytes(zip);
@@ -80,7 +80,7 @@ public sealed class UpdateTests : IDisposable
     {
         app.Start(staged, reopen);
         var start = launched[^1];
-        Assert.Equal("DexForAll.exe", Path.GetFileName(start.FileName));
+        Assert.Equal("AccessibleDex.exe", Path.GetFileName(start.FileName));
         // As if the app had already closed.
         string[] args = [.. start.ArgumentList];
         args[2] = "999999";
@@ -96,13 +96,13 @@ public sealed class UpdateTests : IDisposable
         Assert.Equal("What is new", offer!.Notes);
         var staged = await app.Download(offer, seen.Add, default);
         Assert.Equal(100, seen[^1]);
-        Assert.Equal("0.1.0", Found("DexForAll.exe"));
+        Assert.Equal("0.1.0", Found("AccessibleDex.exe"));
         var job = Job(staged, app);
         Assert.Null(job.Apply(PublicKey));
         Assert.Equal(Reopen.Normal, job.Reopen);
         Assert.True(job.CanReopen);
         Assert.Equal(Target, job.Target);
-        foreach (string name in new[] { "DexForAll.exe", "DexForAll.dll", "DexForAll.Core.dll", "new.dll" }) Assert.Equal("0.2.0", Found(name));
+        foreach (string name in new[] { "AccessibleDex.exe", "AccessibleDex.dll", "AccessibleDex.Core.dll", "new.dll" }) Assert.Equal("0.2.0", Found(name));
         Assert.Equal("my marks", Found("User/Collection.json"));
         Assert.Equal("my notes", Found("My notes.txt"));
         Assert.Equal("a picture", Found("Cache/1.png"));
@@ -132,7 +132,7 @@ public sealed class UpdateTests : IDisposable
         Write(Target, "0.3.0");
         var later = App(Published("0.4.0"), "0.3.0");
         Assert.Null(Job(await Stage(later), later).Apply(PublicKey));
-        Assert.Equal("0.4.0", Found("DexForAll.dll"));
+        Assert.Equal("0.4.0", Found("AccessibleDex.dll"));
     }
 
     [Theory]
@@ -161,7 +161,7 @@ public sealed class UpdateTests : IDisposable
         var error = await Assert.ThrowsAsync<InvalidDataException>(() => Stage(app));
         Assert.Contains("safety check", AppUpdate.Explain(error));
         Assert.Empty(Directory.Exists(Root) ? Directory.GetDirectories(Root) : []);
-        Assert.Equal("0.1.0", Found("DexForAll.exe"));
+        Assert.Equal("0.1.0", Found("AccessibleDex.exe"));
     }
 
     [Fact]
@@ -169,7 +169,7 @@ public sealed class UpdateTests : IDisposable
     {
         var app = App(Published("0.2.0", change: zip => { byte[] all = File.ReadAllBytes(zip); all[40] ^= 1; File.WriteAllBytes(zip, all); }));
         await Assert.ThrowsAsync<InvalidDataException>(() => Stage(app));
-        Assert.Equal("0.1.0", Found("DexForAll.exe"));
+        Assert.Equal("0.1.0", Found("AccessibleDex.exe"));
     }
 
     [Fact]
@@ -179,7 +179,7 @@ public sealed class UpdateTests : IDisposable
         var staged = await Stage(app);
         File.AppendAllText(Path.Combine(staged.Folder, "package.zip"), "x");
         Assert.NotNull(Job(staged, app).Apply(PublicKey));
-        Assert.Equal("0.1.0", Found("DexForAll.exe"));
+        Assert.Equal("0.1.0", Found("AccessibleDex.exe"));
         Assert.Equal("0.2.0", app.TakeResult()!.Version);
     }
 
@@ -194,10 +194,10 @@ public sealed class UpdateTests : IDisposable
     {
         var app = App(Published("0.2.0"));
         var job = Job(await Stage(app), app);
-        using (new FileStream(Path.Combine(Target, "DexForAll.dll"), FileMode.Open, FileAccess.Read, FileShare.Read))
+        using (new FileStream(Path.Combine(Target, "AccessibleDex.dll"), FileMode.Open, FileAccess.Read, FileShare.Read))
             Assert.NotNull(job.Apply(PublicKey));
         Assert.True(job.CanReopen);
-        foreach (string name in new[] { "DexForAll.exe", "DexForAll.dll", "DexForAll.Core.dll" }) Assert.Equal("0.1.0", Found(name));
+        foreach (string name in new[] { "AccessibleDex.exe", "AccessibleDex.dll", "AccessibleDex.Core.dll" }) Assert.Equal("0.1.0", Found(name));
         Assert.NotNull(app.TakeResult()!.Problem);
         Assert.Equal(Interrupted.No, app.Look());
     }
@@ -218,7 +218,7 @@ public sealed class UpdateTests : IDisposable
         Assert.Null(job.Apply(PublicKey));
         Directory.Delete(Target, true);
         Directory.Move(cut, Target);
-        Assert.Single(new[] { "DexForAll.exe", "DexForAll.dll", "DexForAll.Core.dll" }, name => Found(name) == "0.2.0");
+        Assert.Single(new[] { "AccessibleDex.exe", "AccessibleDex.dll", "AccessibleDex.Core.dll" }, name => Found(name) == "0.2.0");
         Assert.False(job.CanReopen);
         Assert.True(File.Exists(Path.Combine(Target, ".onj-update-pending.json")));
         Assert.False(app.Clean());
@@ -227,7 +227,7 @@ public sealed class UpdateTests : IDisposable
         string[] args = [.. launched.Single().ArgumentList];
         args[2] = "999999";
         Assert.Null(UpdateJob.Read(args, Path.GetDirectoryName(launched[0].FileName)!, Root)!.Apply(PublicKey));
-        Assert.Equal("0.2.0", Found("DexForAll.Core.dll"));
+        Assert.Equal("0.2.0", Found("AccessibleDex.Core.dll"));
         Assert.Equal(Interrupted.No, app.Look());
     }
 

@@ -1,7 +1,7 @@
 using System.IO.Compression;
-using DexForAll.Installer;
+using AccessibleDex.Installer;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 public class SetupTests : IDisposable
 {
@@ -11,7 +11,7 @@ public class SetupTests : IDisposable
 
     private static MemoryStream App(string version, params string[] more)
     {
-        string[] names = ["DexForAll.exe", "Uninstall.exe", "Licences/one.txt", .. more];
+        string[] names = ["AccessibleDex.exe", "Uninstall.exe", "Licences/one.txt", .. more];
         var zip = new MemoryStream();
         using (var archive = new ZipArchive(zip, ZipArchiveMode.Create, leaveOpen: true))
             foreach (string name in (string[])[.. names, "files.txt"])
@@ -31,7 +31,7 @@ public class SetupTests : IDisposable
         Install(App("1", "old/gone.dll"));
         foreach (string name in new[] { "User/Collection.json", "Cache/1.png", "Licences/my note.txt" }) Put(name);
         Install(App("2"));
-        Assert.Equal("Cache/1.png=mine DexForAll.exe=2 Licences/my note.txt=mine Licences/one.txt=2 Uninstall.exe=2 User/Collection.json=mine files.txt=list", Files());
+        Assert.Equal("AccessibleDex.exe=2 Cache/1.png=mine Licences/my note.txt=mine Licences/one.txt=2 Uninstall.exe=2 User/Collection.json=mine files.txt=list", Files());
         Assert.False(Directory.Exists(Path.Combine(Folder, "old")));
         Assert.Single(Directory.GetDirectories(temp.Path));
     }
@@ -67,7 +67,7 @@ public class SetupTests : IDisposable
         File.Move(Path.Combine(Folder, "User guide.txt"), Path.Combine(Folder + ".old", "User guide.txt"));
         Directory.CreateDirectory(Folder + ".new");
         Install(App("2", "User guide.txt"));
-        Assert.Equal("DexForAll.exe=2 Licences/one.txt=2 Uninstall.exe=2 User guide.txt=2 files.txt=list", Files());
+        Assert.Equal("AccessibleDex.exe=2 Licences/one.txt=2 Uninstall.exe=2 User guide.txt=2 files.txt=list", Files());
     }
 
     [Theory]
@@ -101,15 +101,15 @@ public class SetupTests : IDisposable
         Install(App("1"));
         File.AppendAllText(Path.Combine(Folder, "files.txt"), "\r\n..\\outside.txt");
         Assert.Throws<InvalidDataException>(() => Work.Remove(Folder, true, temp.Path));
-        Assert.Contains("DexForAll.exe=1", Files());
+        Assert.Contains("AccessibleDex.exe=1", Files());
         Assert.True(File.Exists(Path.Combine(temp.Path, "outside.txt")));
     }
 
     [Fact]
     public void AFolderWithoutTheAppIsLeftAlone()
     {
-        Put("DexForAll.exe");
+        Put("AccessibleDex.exe");
         Assert.Throws<InvalidDataException>(() => Work.Remove(Folder, true, temp.Path));
-        Assert.Equal("DexForAll.exe=mine", Files());
+        Assert.Equal("AccessibleDex.exe=mine", Files());
     }
 }

@@ -1,6 +1,6 @@
-# Dex for All: design
+# Accessible Dex: design
 
-"Dex for All" is a working title. Items marked **(call)** were filled in by Claude, not asked for by Shay, and can be corrected.
+The app is called Accessible Dex, chosen on 2026-12-28. Items marked **(call)** were filled in by Claude, not asked for by the owner, and can be corrected.
 
 ## What it is and why
 

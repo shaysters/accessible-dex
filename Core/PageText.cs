@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Something the page of a Pokémon can lead to.</summary>
 internal sealed record PageLink(int Id, string Text) { public override string ToString() => Text; }

@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using NVorbis;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Cries come as Ogg Vorbis, MP3 or WAV. Windows cannot play the first on every computer, so it is turned into WAV.</summary>
 internal static class Sound

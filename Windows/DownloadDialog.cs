@@ -1,6 +1,6 @@
 using System.Windows.Forms.Automation;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Fetches everything for offline use. It says how far it is every ten percent.</summary>
 internal sealed class DownloadDialog : AppearanceForm

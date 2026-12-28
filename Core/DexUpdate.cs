@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Text;
 using System.Text.Json;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Builds the data again from PokéAPI, so new Pokémon arrive without a new version of the app.</summary>
 internal static class DexUpdate

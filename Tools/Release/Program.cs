@@ -1,6 +1,6 @@
 using System.IO.Compression;
 using System.Text.Json;
-using DexForAll;
+using AccessibleDex;
 using Onj.SignedUpdater;
 
 // key <private key file> <public key file>: makes a signing key. Never replaces one.

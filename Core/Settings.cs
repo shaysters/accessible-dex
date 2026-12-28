@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal enum AppearanceMode { System, Light, Dark }
 internal enum TextSize { Normal, Large, VeryLarge }

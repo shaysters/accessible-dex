@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using Onj.SignedUpdater;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>A checked new version, unpacked and ready to be put in place once the app has closed.</summary>
 public sealed record StagedUpdate(string Folder, Version Version);
@@ -33,10 +33,10 @@ public enum Interrupted { No, StillInstalling, Continued, Broken }
 /// <summary>Finds, checks and unpacks new versions. Built on Andre Louis's Onj Signed Updater: only a package signed with our own key is ever used.</summary>
 public sealed class AppUpdate : IUpdates
 {
-    internal const string Flag = "--apply-update", AppFile = "DexForAll.exe", PackageFile = "package.zip", ManifestFile = "manifest.json", SignatureFile = "manifest.sig", VersionsFile = "versions.txt", NewFolder = "new";
-    private const string Product = "DexForAll", Platform = "windows-x64", TagPrefix = "v";
-    public const string PackageName = "DexForAll-Windows-x64-{version}.zip";
-    private static readonly string[] Needed = [AppFile, "DexForAll.dll", "DexForAll.Core.dll"];
+    internal const string Flag = "--apply-update", AppFile = "AccessibleDex.exe", PackageFile = "package.zip", ManifestFile = "manifest.json", SignatureFile = "manifest.sig", VersionsFile = "versions.txt", NewFolder = "new";
+    private const string Product = "AccessibleDex", Platform = "windows-x64", TagPrefix = "v";
+    public const string PackageName = "AccessibleDex-Windows-x64-{version}.zip";
+    private static readonly string[] Needed = [AppFile, "AccessibleDex.dll", "AccessibleDex.Core.dll"];
 
     private readonly string target, root, repository, key;
     private readonly Version current;
@@ -62,7 +62,7 @@ public sealed class AppUpdate : IUpdates
 
     public static string PublicKey()
     {
-        using var stream = typeof(AppUpdate).Assembly.GetManifestResourceStream("DexForAll.UpdatePublicKey.xml")!;
+        using var stream = typeof(AppUpdate).Assembly.GetManifestResourceStream("AccessibleDex.UpdatePublicKey.xml")!;
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
     }
@@ -206,7 +206,7 @@ public sealed class AppUpdate : IUpdates
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken c)
         {
             string name = request.RequestUri!.Host == "api.github.com" ? "releases.json" : Path.GetFileName(request.RequestUri.AbsolutePath);
-            return Task.FromResult(new HttpResponseMessage { Content = new StreamContent(File.OpenRead(Path.Combine(Environment.GetEnvironmentVariable("DEXFORALL_TEST_FEED")!, name))) });
+            return Task.FromResult(new HttpResponseMessage { Content = new StreamContent(File.OpenRead(Path.Combine(Environment.GetEnvironmentVariable("ACCESSIBLEDEX_TEST_FEED")!, name))) });
         }
     }
 #endif

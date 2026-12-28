@@ -7,28 +7,28 @@ using System.IO.Compression;
 using System.Linq;
 using Microsoft.Win32;
 
-namespace DexForAll.Installer
+namespace AccessibleDex.Installer
 {
     /// <summary>Puts the app in a folder and takes it out again. Only files on the app's own list are ever replaced or deleted.</summary>
     internal static class Work
     {
-        internal const string Name = "Dex for All", AppFile = "DexForAll.exe", ListFile = "files.txt", RemoverFile = "Uninstall.exe";
-        private const string Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\DexForAll";
+        internal const string Name = "Accessible Dex", AppFile = "AccessibleDex.exe", ListFile = "files.txt", RemoverFile = "Uninstall.exe";
+        private const string Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\AccessibleDex";
 
-        internal static string Usual => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "DexForAll");
+        internal static string Usual => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "AccessibleDex");
         internal static string Version => typeof(Work).Assembly.GetName().Version.ToString(3);
 
         /// <summary>The version in the folder, or null.</summary>
         internal static string Found(string folder)
         {
-            string file = Path.Combine(folder, "DexForAll.dll");
+            string file = Path.Combine(folder, "AccessibleDex.dll");
             return File.Exists(file) && System.Version.TryParse(FileVersionInfo.GetVersionInfo(file).FileVersion, out var version) ? version.ToString(3) : null;
         }
 
         internal static bool IsOpen(string folder)
         {
             string file = Path.Combine(folder, AppFile);
-            foreach (var process in Process.GetProcessesByName("DexForAll"))
+            foreach (var process in Process.GetProcessesByName("AccessibleDex"))
                 using (process)
                     try { if (string.Equals(process.MainModule.FileName, file, StringComparison.OrdinalIgnoreCase)) return true; }
                     catch (Exception error) when (error is System.ComponentModel.Win32Exception || error is InvalidOperationException) { }
@@ -120,7 +120,7 @@ namespace DexForAll.Installer
             Registry.CurrentUser.DeleteSubKey(Key, false);
             File.Delete(StartMenu(shortcuts));
             File.Delete(Desktop(shortcuts));
-            Quietly(() => Directory.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DexForAll"), true));
+            Quietly(() => Directory.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AccessibleDex"), true));
         }
 
         private static string StartMenu(string instead) => Path.Combine(instead ?? Environment.GetFolderPath(Environment.SpecialFolder.Programs), Name + ".lnk");

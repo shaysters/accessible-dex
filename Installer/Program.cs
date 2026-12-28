@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace DexForAll.Installer
+namespace AccessibleDex.Installer
 {
     /// <summary>
     /// The setup, or the uninstaller when no app is packed inside. For trials: /folder=X puts the app somewhere else, /shortcuts=X the icons.
@@ -26,7 +26,7 @@ namespace DexForAll.Installer
             }
             if (remove != null) { Application.Run(new RemoveWindow(Path.GetFullPath(remove).TrimEnd('\\'), shortcuts)); return; }
             // A program cannot delete itself, so a copy does the work.
-            string here = Application.ExecutablePath, copy = Path.Combine(Path.GetTempPath(), "DexForAll-Uninstall.exe");
+            string here = Application.ExecutablePath, copy = Path.Combine(Path.GetTempPath(), "AccessibleDex-Uninstall.exe");
             try
             {
                 File.Copy(here, copy, true);

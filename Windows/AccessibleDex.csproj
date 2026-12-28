@@ -4,8 +4,8 @@
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
-    <RootNamespace>DexForAll</RootNamespace>
-    <AssemblyName>DexForAll</AssemblyName>
+    <RootNamespace>AccessibleDex</RootNamespace>
+    <AssemblyName>AccessibleDex</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <Using Include="System.IO" />

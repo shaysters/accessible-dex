@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>One of PokéAPI's tables, read by column name.</summary>
 internal sealed class Table

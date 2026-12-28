@@ -1,6 +1,6 @@
 using Onj.SignedUpdater;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Stands in for the download page and for replacing files.</summary>
 internal sealed class FakeUpdates : IUpdates
@@ -50,7 +50,7 @@ public class UpdateWindowTests
     {
         desk.Updates.Available = false;
         await desk.Form.CheckForUpdates(MainForm.Asked.ByUser);
-        Assert.Equal("Updates will work once Dex for All has been published.", desk.Said.Single());
+        Assert.Equal("Updates will work once Accessible Dex has been published.", desk.Said.Single());
         Assert.Equal(0, desk.Updates.Checks);
     }, Published());
 
@@ -152,7 +152,7 @@ public class UpdateWindowTests
         desk.Form.TellUpdateResult(null);
         desk.Form.TellUpdateResult(new("0.2.0", null));
         Assert.Empty(told);
-        Assert.Equal("Dex for All has been updated to version 0.2.0.", desk.Said.Single());
+        Assert.Equal("Accessible Dex has been updated to version 0.2.0.", desk.Said.Single());
         desk.Form.TellUpdateResult(new("0.3.0", "One of its files was in use."));
         Assert.Contains("One of its files was in use.", Assert.Single(told));
         await desk.Form.CheckForUpdates(MainForm.Asked.AtStart);

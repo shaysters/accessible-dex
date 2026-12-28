@@ -8,11 +8,11 @@
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
     <PlatformTarget>x64</PlatformTarget>
-    <RootNamespace>DexForAll.Installer</RootNamespace>
+    <RootNamespace>AccessibleDex.Installer</RootNamespace>
     <AssemblyName Condition="'$(Payload)' == ''">Uninstall</AssemblyName>
-    <AssemblyName Condition="'$(Payload)' != ''">DexForAll-Setup</AssemblyName>
+    <AssemblyName Condition="'$(Payload)' != ''">AccessibleDex-Setup</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyTitle>Dex for All</AssemblyTitle>
+    <AssemblyTitle>Accessible Dex</AssemblyTitle>
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>

@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Runs from the unpacked new version while the app is closed: replaces the files and opens the app again.</summary>
 internal static class UpdateWorker
@@ -29,7 +29,7 @@ internal static class UpdateWorker
             return true;
         }
         if (job.Reopen == Reopen.No) return true;
-        var start = new System.Diagnostics.ProcessStartInfo(Path.Combine(job.Target, "DexForAll.exe")) { WorkingDirectory = job.Target, UseShellExecute = false };
+        var start = new System.Diagnostics.ProcessStartInfo(Path.Combine(job.Target, "AccessibleDex.exe")) { WorkingDirectory = job.Target, UseShellExecute = false };
         try { System.Diagnostics.Process.Start(start)?.Dispose(); }
         catch (Exception error) when (error is System.ComponentModel.Win32Exception or IOException) { Tell($"Open {AppInfo.Name} again from its usual folder."); }
         return true;

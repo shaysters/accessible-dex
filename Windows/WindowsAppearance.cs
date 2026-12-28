@@ -1,7 +1,7 @@
 using Microsoft.Win32;
 using System.Security;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 internal static class WindowsAppearance
 {

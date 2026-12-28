@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms.Automation;
 using Onj.SignedUpdater;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Tells what is new in a version, and downloads it when asked to.</summary>
 internal sealed class UpdateDialog : ChoiceDialog

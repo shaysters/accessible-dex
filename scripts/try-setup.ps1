@@ -1,6 +1,6 @@
 # The whole life of an installed copy, on a hidden desktop: setup, a pretend new version, setup again, uninstall.
 # Uses its own key, its own folders for the app and the icons, and a folder as the download page. Run it with -Build first, then without.
-param([string]$Work = "$env:LOCALAPPDATA\Temp\DexForAllSetup", [switch]$Build, [switch]$Inside)
+param([string]$Work = "$env:LOCALAPPDATA\Temp\AccessibleDexSetup", [switch]$Build, [switch]$Inside)
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path "$PSScriptRoot\.."
 $old = '0.1.0'; $new = '0.1.1'
@@ -13,7 +13,7 @@ if ($Build) {
     foreach ($version in $old, $new) {
         & "$PSScriptRoot\publish.ps1" -To "$Work\$version" -Version $version -More '-p:UpdateTest=true', "-p:UpdateKey=$Work\public.xml", '--artifacts-path', "$Work\build"
         dotnet $tool pack "$Work\$version" $version "$Work\key.xml" "$Work\public.xml" "$Work\feed"
-        dotnet build "$root\Installer\Installer.csproj" -c Release "-p:Version=$version" "-p:Payload=$Work\feed\DexForAll-Windows-x64-$version.zip" -o "$Work\setup-$version" --nologo -v q
+        dotnet build "$root\Installer\Installer.csproj" -c Release "-p:Version=$version" "-p:Payload=$Work\feed\AccessibleDex-Windows-x64-$version.zip" -o "$Work\setup-$version" --nologo -v q
         if ($LASTEXITCODE) { throw 'The build failed.' }
     }
     dotnet $tool feed "$Work\feed" $new "## New in this trial`n- **Nothing** at all"
@@ -21,7 +21,7 @@ if ($Build) {
 }
 if (-not $Inside) {
     . "$PSScriptRoot\hidden-desktop.ps1"
-    $env:DEXFORALL_TEST_FEED = "$Work\feed"
+    $env:ACCESSIBLEDEX_TEST_FEED = "$Work\feed"
     Remove-Item "$Work\log.txt", "$Work\app", "$Work\icons" -Recurse -ErrorAction SilentlyContinue
     $problem = [Hidden]::Go("powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Work `"$Work`" -Inside", 110000)
     if ($problem) { $problem }
@@ -58,7 +58,7 @@ public static class Win {
 '@
 $A = [Windows.Automation.AutomationElement]; $T = [Windows.Automation.ControlType]
 $watch = [Diagnostics.Stopwatch]::StartNew(); $app = "$Work\app"; $where = "`"/folder=$app`" `"/shortcuts=$Work\icons`""
-$key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DexForAll'
+$key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AccessibleDex'
 function Write-Line($text) { Add-Content "$Work\log.txt" ("{0,5:0.0}s {1}" -f $watch.Elapsed.TotalSeconds, $text) -Encoding utf8 }
 function Find-Named($root, $name, $type) { $root.FindFirst('Descendants', (New-Object Windows.Automation.AndCondition (New-Object Windows.Automation.PropertyCondition $A::NameProperty, $name), (New-Object Windows.Automation.PropertyCondition $A::ControlTypeProperty, $type))) }
 function Wait-Window($name, $seconds) { foreach ($try in 1..($seconds * 5)) { $found = Find-Named $A::RootElement $name $T::Window; if ($found) { Start-Sleep -Milliseconds 400; return $found }; Start-Sleep -Milliseconds 200 }; throw "No window called $name" }
@@ -68,12 +68,12 @@ function Get-Handle($window) { [IntPtr]$window.Current.NativeWindowHandle }
 function Get-Words($window) { [Msaa]::Text([Msaa]::Find((Get-Handle $window), 'Information')) -replace '\s+', ' ' }
 function Send-Press($window, $name) { $found = [Msaa]::Find((Get-Handle $window), $name); if ($found -eq [IntPtr]::Zero) { throw "Nothing called $name" }; [Win]::PostMessage($found, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
 function Wait-Text($window, $text, $seconds) { foreach ($try in 1..($seconds * 5)) { $now = Get-Words $window; if ($now -like "*$text*") { return $now }; Start-Sleep -Milliseconds 200 }; throw "Never said $text, but $now" }
-function Get-AppVersion { (Get-Item "$app\DexForAll.Core.dll").VersionInfo.FileVersion }
+function Get-AppVersion { (Get-Item "$app\AccessibleDex.Core.dll").VersionInfo.FileVersion }
 function Write-State($what) { Write-Line "$what. Files: $(@(Get-ChildItem $app -Recurse -File -ErrorAction SilentlyContinue | Where-Object FullName -notmatch '\\(User|Cache)\\').Count), kept: $((Get-ChildItem "$app\User", "$app\Cache" -Filter keep* -ErrorAction SilentlyContinue).Name -join ', '), icons: $((Get-ChildItem "$Work\icons" -Recurse -File -ErrorAction SilentlyContinue).FullName.Count), in Installed apps: $((Get-ItemProperty $key -ErrorAction SilentlyContinue).DisplayVersion)" }
 function Close-Window($window) { [Win]::PostMessage((Get-Handle $window), 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
 try {
-    Start-Process "$Work\setup-$old\DexForAll-Setup.exe" $where
-    $setup = Wait-Window "Set up Dex for All $old" 20
+    Start-Process "$Work\setup-$old\AccessibleDex-Setup.exe" $where
+    $setup = Wait-Window "Set up Accessible Dex $old" 20
     Write-Line "Setup says: $(Get-Words $setup)"
     Write-Line "Controls: $([Msaa]::Read((Get-Handle $setup)))"
     [Win]::Take([IntPtr]$setup.Current.NativeWindowHandle, "$Work\setup.png")
@@ -82,28 +82,28 @@ try {
     Write-Line "Then: $(Wait-Text $setup 'is installed' 30)"
     Write-Line "Controls: $([Msaa]::Read((Get-Handle $setup)))"
     Write-State 'Installed'
-    Send-Press $setup 'Open Dex for All'
+    Send-Press $setup 'Open Accessible Dex'
 
     $offer = Wait-Window "Version $new is available" 20
     New-Item -ItemType Directory "$app\User", "$app\Cache" -Force | Out-Null
     Set-Content "$app\User\keep.txt" 'mine'; Set-Content "$app\Cache\keep.png" 'mine'; Set-Content "$app\my own file.txt" 'mine'
     Write-Line "Offered. Notes: $(Get-Value $offer 'What is new') Status: $(Get-Value $offer 'Status') Focus: $($A::FocusedElement.Current.Name)"
     Send-Click $offer 'Install and restart'
-    Write-Line "Installing: $(Get-Value (Wait-Window 'Updating Dex for All' 30) 'Status')"
-    foreach ($try in 1..150) { $main = Find-Named $A::RootElement 'Dex for All' $T::Window; if ($main -and (Get-AppVersion) -eq "$new.0") { break }; Start-Sleep -Milliseconds 200 }
+    Write-Line "Installing: $(Get-Value (Wait-Window 'Updating Accessible Dex' 30) 'Status')"
+    foreach ($try in 1..150) { $main = Find-Named $A::RootElement 'Accessible Dex' $T::Window; if ($main -and (Get-AppVersion) -eq "$new.0") { break }; Start-Sleep -Milliseconds 200 }
     Start-Sleep 1
     Write-Line "Open again: $([bool]$main), version $(Get-AppVersion), said: $(Get-Value $main 'Status')"
     Write-Line "Files that differ from the new version: $(@(Get-ChildItem "$Work\$new" -File | Where-Object { (Get-FileHash $_.FullName).Hash -ne (Get-FileHash "$app\$($_.Name)").Hash }).Count)"
     Write-State 'Updated'
-    Start-Process "$app\DexForAll.exe"; Start-Sleep 3
-    Write-Line "Open copies after opening it twice: $(@(Get-Process DexForAll | Where-Object Path -like "$app\*").Count)"
+    Start-Process "$app\AccessibleDex.exe"; Start-Sleep 3
+    Write-Line "Open copies after opening it twice: $(@(Get-Process AccessibleDex | Where-Object Path -like "$app\*").Count)"
 
-    Start-Process "$Work\setup-$old\DexForAll-Setup.exe" $where
-    $setup = Wait-Window "Set up Dex for All $old" 20
+    Start-Process "$Work\setup-$old\AccessibleDex-Setup.exe" $where
+    $setup = Wait-Window "Set up Accessible Dex $old" 20
     Write-Line "Older setup says: $((Get-Words $setup).Substring(0, 120))"
     Close-Window $setup
-    Start-Process "$Work\setup-$new\DexForAll-Setup.exe" $where
-    $setup = Wait-Window "Set up Dex for All $new" 20
+    Start-Process "$Work\setup-$new\AccessibleDex-Setup.exe" $where
+    $setup = Wait-Window "Set up Accessible Dex $new" 20
     Send-Press $setup 'Update'
     Write-Line "While the app is open: $(Wait-Text $setup 'is open' 10)"
     Close-Window $main; Start-Sleep 2
@@ -113,7 +113,7 @@ try {
     Write-State 'Setup again'
 
     Start-Process "$app\Uninstall.exe" "`"/shortcuts=$Work\icons`""
-    $remove = Wait-Window 'Uninstall Dex for All' 20
+    $remove = Wait-Window 'Uninstall Accessible Dex' 20
     Write-Line "Uninstaller says: $(Get-Words $remove)"
     Send-Press $remove 'Uninstall'
     Write-Line "Then: $(Wait-Text $remove 'has been removed' 20)"
@@ -124,5 +124,5 @@ try {
 catch { Write-Line "FAILED $_ $($_.ScriptStackTrace)"; foreach ($w in $A::RootElement.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)) { Write-Line "open: $($w.Current.Name)" } }
 finally {
     Start-Sleep 1
-    foreach ($left in Get-Process DexForAll, DexForAll-Setup, DexForAll-Uninstall -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$Work\*" -or $_.Path -like '*\DexForAll\Updates\*' -or $_.Path -like '*\DexForAll-Uninstall.exe' }) { Write-Line "Did not close: $($left.Path)"; $left.Kill() }
+    foreach ($left in Get-Process AccessibleDex, AccessibleDex-Setup, AccessibleDex-Uninstall -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$Work\*" -or $_.Path -like '*\AccessibleDex\Updates\*' -or $_.Path -like '*\AccessibleDex-Uninstall.exe' }) { Write-Line "Did not close: $($left.Path)"; $left.Kill() }
 }

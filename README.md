@@ -1,6 +1,6 @@
-# Dex for All
+# Accessible Dex
 
-A Pokédex for blind and sighted people alike. "Dex for All" is a working title.
+A Pokédex for blind and sighted people alike.
 
 It lists every Pokémon from Generation 1 to Generation 9, with their Mega, regional and other forms. Each one has a picture, a description of what it looks like, its cry, its types, what it is weak to and strong against, height, weight, abilities, stats, Pokédex entries, evolutions and forms. You can mark which ones you have seen, caught or like best.
 
@@ -10,8 +10,8 @@ It lists every Pokémon from Generation 1 to Generation 9, with their Mega, regi
 
 It is not published yet. Once it is, there are two ways to get it. Both need Windows 10 or 11 and nothing else.
 
-- **Setup:** run `DexForAll-Setup.exe` and press Install. It needs no administrator password, and the app is in the Start menu afterwards. Running a newer setup updates the app and keeps your collection, settings and downloads.
-- **Without installing:** extract the zip to a folder of its own and open `DexForAll.exe` there.
+- **Setup:** run `AccessibleDex-Setup.exe` and press Install. It needs no administrator password, and the app is in the Start menu afterwards. Running a newer setup updates the app and keeps your collection, settings and downloads.
+- **Without installing:** extract the zip to a folder of its own and open `AccessibleDex.exe` there.
 
 Windows may say that it does not know the setup, because the app has no paid certificate. Choose "More info", then "Run anyway", and only for a setup from this page.
 

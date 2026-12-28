@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>The main window with stand-ins for everything outside it. Never shown, never online, never makes a sound.</summary>
 internal sealed class Desk : IDisposable

@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 /// <summary>Small helpers so every window builds its controls the same way.</summary>
 internal static class Ui

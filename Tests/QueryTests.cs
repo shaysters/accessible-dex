@@ -1,4 +1,4 @@
-namespace DexForAll;
+namespace AccessibleDex;
 
 public sealed class QueryTests : IDisposable
 {
