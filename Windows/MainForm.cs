@@ -142,6 +142,7 @@ internal sealed class MainForm : AppearanceForm
             Menu("&Help",
                 MenuCommand.Create("&How to use this app", () => Tell("How to use this app", HelpText), Keys.Control | Keys.H),
                 MenuCommand.Create("&Check for updates...", () => _ = CheckForUpdates(Asked.ByUser)),
+                MenuCommand.Create("&Donate", Donate),
                 MenuCommand.Create("&About and credits", () => Tell("About and credits", CreditText)))]);
         MainMenuStrip = menu;
     }
@@ -502,6 +503,15 @@ internal sealed class MainForm : AppearanceForm
     {
         base.OnFormClosed(e);
         if (waiting != null && e.CloseReason is not (CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing)) Install(waiting, Reopen.No);
+    }
+
+    /// <summary>Opens a web page in the browser. Tests put a stand-in here.</summary>
+    internal Action<string> OpenPage = address => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(address) { UseShellExecute = true })?.Dispose();
+
+    private void Donate()
+    {
+        try { OpenPage(AppInfo.Donate); Say("Opened the donation page on PayPal in your browser."); }
+        catch (Exception) { Say("The donation page could not be opened. It is " + AppInfo.Donate); }
     }
 
     /// <summary>Comes to the front when the app is opened a second time.</summary>

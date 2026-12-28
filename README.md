@@ -11,7 +11,7 @@ It lists every Pokémon from Generation 1 to Generation 9, with their Mega, regi
 Get it from the [latest release](https://github.com/shaysters/accessible-dex/releases/latest). There are two ways, and both need Windows 10 or 11 and nothing else.
 
 - **Setup:** download and run `AccessibleDex-Setup.exe` and press Install. It needs no administrator password, and the app is in the Start menu afterwards. Running a newer setup updates the app and keeps your collection, settings and downloads.
-- **Without installing:** extract `AccessibleDex-Windows-x64-1.0.0.zip`, or a newer one, to a folder of its own and open `AccessibleDex.exe` there.
+- **Without installing:** extract `AccessibleDex-Windows-x64-1.0.1.zip`, or a newer one, to a folder of its own and open `AccessibleDex.exe` there.
 
 Windows may say that it does not know the setup, because the app has no paid certificate. Choose "More info", then "Run anyway", and only for a setup from this page.
 
@@ -25,7 +25,7 @@ An update is only accepted when it is signed with our key. If anything goes wron
 
 ## Starting
 
- The first time you open a Pokémon it needs the internet for the picture, cry and Pokédex entries, which are then kept. Tools, Download everything, gets them all at once, about 200 megabytes.
+The first time you open a Pokémon it needs the internet for the picture, cry and Pokédex entries, which are then kept. Tools, Download everything, gets them all at once, about 200 megabytes.
 
 ## Using it
 
@@ -57,6 +57,10 @@ Once a week the app looks for new Pokémon by itself and says so only when there
 ## Your files
 
 Your marks and settings are in the `User` folder next to the app. Downloads are in `Cache`, which can be deleted at any time.
+
+## Donate
+
+The app is free. If you would like to support it, you can [donate with PayPal](https://www.paypal.com/paypalme/shaysters). Donate in the Help menu opens the same page.
 
 ## Credits
 

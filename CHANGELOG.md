@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1, 2026-12-28
+
+### Added
+
+- Donate, in the Help menu. It opens the donation page on PayPal in your browser.
+
 ## 1.0.0, 2026-12-28
 
 The first version.

@@ -19,7 +19,7 @@ internal sealed class Desk : IDisposable
         before?.Invoke(folder.Path);
         Collection = new(folder.Path);
         Form = new(new(Known.Dex, new() { [25] = new("A small yellow mouse.", "Longer words.") }, Collection, new(folder.Path, "Settings.json", settings ?? new()), new(System.IO.Path.Combine(folder.Path, "Cache"), Known.Dex, Web), Player, new Random(1), folder.Path, Updates))
-        { Speak = Said.Add, Ask = _ => throw new InvalidOperationException(), Tell = (_, _) => throw new InvalidOperationException(), AskSettings = _ => throw new InvalidOperationException(), OfferUpdate = _ => throw new InvalidOperationException("Unexpected window") };
+        { Speak = Said.Add, Ask = _ => throw new InvalidOperationException(), Tell = (_, _) => throw new InvalidOperationException(), AskSettings = _ => throw new InvalidOperationException(), OfferUpdate = _ => throw new InvalidOperationException("Unexpected window"), OpenPage = _ => throw new InvalidOperationException("Unexpected page") };
     }
 
     internal string[] Rows => [.. Form.List.Items.Cast<object>().Select(row => row.ToString()!)];
@@ -264,6 +264,20 @@ public sealed class MainFormTests
         Assert.All(keys, one => Assert.False((one.ShortcutKeys & Keys.KeyCode) is >= Keys.F1 and <= Keys.F24));
         Assert.All(keys, one => Assert.Contains(one.ShortcutKeyDisplayString + ":", MainForm.HelpText));
         Assert.Equal(keys.Length, Regex.Matches(MainForm.HelpText, @"^\s*(Ctrl|Alt)\+\w+:", RegexOptions.Multiline).Count);
+    });
+
+    [Fact]
+    public void Donate_in_the_help_menu_opens_the_page_and_says_so() => Sta.Run(desk =>
+    {
+        var donate = desk.Form.MainMenuStrip!.Items.Cast<ToolStripMenuItem>().Single(top => top.Text == "&Help").DropDownItems.Cast<ToolStripMenuItem>().Single(one => one.Text == "&Donate");
+        var opened = new List<string>();
+        desk.Form.OpenPage = opened.Add;
+        donate.PerformClick();
+        Assert.Equal("https://www.paypal.com/paypalme/shaysters", Assert.Single(opened));
+        Assert.Equal("Opened the donation page on PayPal in your browser.", desk.Said.Last());
+        desk.Form.OpenPage = _ => throw new System.ComponentModel.Win32Exception();
+        donate.PerformClick();
+        Assert.Equal("The donation page could not be opened. It is https://www.paypal.com/paypalme/shaysters", desk.Said.Last());
     });
 
     [Fact]
