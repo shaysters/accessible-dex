@@ -6,17 +6,25 @@ internal sealed record Description(string Short, string Full);
 
 /// <summary>
 /// Our own words for what each picture shows. A block starts with "#25" and the short description; the lines under it are the fuller one.
+/// "same.txt" lists forms whose picture is exactly the same as another one: "#10093 = 10092".
 /// </summary>
 internal static class Descriptions
 {
     internal static Dictionary<int, Description> Load()
     {
         var all = new Dictionary<int, Description>();
+        string same = "";
         var assembly = Assembly.GetExecutingAssembly();
         foreach (string name in assembly.GetManifestResourceNames().Where(name => name.StartsWith("Descriptions.")))
         {
             using var reader = new StreamReader(assembly.GetManifestResourceStream(name)!);
-            foreach (var (id, text) in Read(reader.ReadToEnd())) all.Add(id, text);
+            if (name == "Descriptions.same") same = reader.ReadToEnd();
+            else foreach (var (id, text) in Read(reader.ReadToEnd())) all.Add(id, text);
+        }
+        foreach (string line in same.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            string[] pair = line.TrimStart('#').Split(" = ");
+            if (all.TryGetValue(int.Parse(pair[1]), out var text)) all.Add(int.Parse(pair[0]), text);
         }
         return all;
     }

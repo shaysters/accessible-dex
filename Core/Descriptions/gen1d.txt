@@ -94,7 +94,7 @@ Every feather is stiff and pointed, so its wings, head and tail look like a jagg
 #146 A golden bird in flight, with wings made of fire.
 It swoops to the right with its head low. Its body is smooth and golden yellow, and bright orange and yellow flames burn all along its spread wings, on the back of its head and on its tail. Its beak is long, sharp and brown, and its eye is narrow. Its brown legs trail behind, with small claws.
 
-#147 A small blue snake-like dragon with a white belly, a round white snout and ears like little white fins.
+#147 A slim blue snake-like dragon with a white belly, a round white snout and ears like little white fins.
 Its body is long and smooth and rises in a gentle curve, with the thin tail trailing behind on the ground. The eyes are large and dark purple and give it a gentle, innocent look. A small white bump, like the start of a horn, sits on its forehead. The fins at the sides of its head each have three points.
 
 #148 A long, elegant blue and white snake-like dragon with small white wings for ears and blue crystal balls.

@@ -40,7 +40,7 @@ Its body looks like a radish or a bulb and has no arms, only two stubby oval fee
 #44 A dark blue creature with a wilting red-brown flower on its head and drool running from its mouth.
 Its eyes are closed, and its thick purple lips hang open in a sleepy way while clear drool drips down. The flower bud on top is made of round, dark red-brown petals with white spots, packed tightly together. Four long orange leaves spread out from under it, three drooping and one sweeping up. It has short arms and two flat feet.
 
-#45 A small dark blue creature hidden under an enormous red flower that it wears like a hat.
+#45 A dark blue creature hidden under an enormous red flower that it wears like a hat.
 The flower has five broad, thick petals, pinkish red with white spots, and is far wider than the creature itself. In its middle is a raised orange ring with a dark hole. Under the petals, its round body has two tiny red eyes and a small, friendly smile. It holds its short arms out, and its feet are flat and oval.
 
 #46 An orange insect like a small crab, with two spotted mushrooms growing out of its back.

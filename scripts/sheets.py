@@ -7,7 +7,7 @@ out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 first, last = int(sys.argv[2]), int(sys.argv[3])
 names = {e["Id"]: e["Name"] for e in json.loads((root / "Core/dex.json").read_text("utf8"))["Entries"]}
 font = ImageFont.truetype("segoeui.ttf", 26)
-ids = list(range(first, last + 1))
+ids = [i for i in range(first, last + 1) if (art / f"{i}.png").exists()]
 for at in range(0, len(ids), 6):
     sheet = Image.new("RGB", (1500, 1080), "white"); pen = ImageDraw.Draw(sheet)
     for n, i in enumerate(ids[at:at + 6]):

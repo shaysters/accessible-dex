@@ -1,0 +1,324 @@
+#260 A sturdy blue creature like a giant salamander, crouched on all fours, with two big dark fins on its head like paddles.
+It leans forward on its long arms, with its back legs spread wide and its mouth open in a pink, toothless grin. Its eyes are orange. A round orange patch on each cheek carries spikes that point out to the side. Its throat and belly are pale, almost white. An orange, segmented lump sits on each forearm and each back leg. The two fins on its head are dark grey and rounded, and a third, much larger fin rises behind it like an open fan.
+
+#261 A grey puppy with a darker face, a red nose and a fierce scowl.
+It strides forward on short legs, with its big pointed ears standing straight up. The ears are black inside. Its face and throat are dark grey, and the dark patch ends in jagged points against the lighter fur. The eye we can see has a red iris set in yellow. Its mouth is a little open, and one big white fang stands up from the lower jaw. Its four paws are dark grey. The fur on its back is ragged and spiky, and its bushy grey tail hangs down behind.
+
+#262 A lean black and grey wolf-like animal with a long, shaggy black mane running down its back.
+It stands tall on four legs with its head turned to the left, snarling with its white teeth just showing. The eye we can see is red and yellow, with a black triangle behind it. Its face, chest and belly are light grey, and black stripes run over its forehead. The ears are tall and pointed, and the nearer one is black inside. Its legs are black from the knees down, with three white claws on each foot. The bushy dark grey tail stands up and bends to the right at the top.
+
+#263 A shaggy, low-built animal like a raccoon, with zigzag stripes of brown and cream all along its body.
+It walks with its head low and its short legs almost hidden under the fur. The fur stands out in stiff points, like the edge of a saw, and the stripes change from brown to cream and back again. Its face is brown, with a black mask across the eyes and a black nose. The eye we can see is large and dark, with a brown ring. The line of its mouth is a zigzag too. Its paws have white claws, and its wide, bushy tail is striped and as jagged as the rest.
+
+#264 A long, slim, cream-coloured animal like a weasel or badger, stretched out flat in full run.
+It races to the left with its front legs reaching ahead and its back legs trailing behind. Brown stripes run straight along its body from head to tail, and one of them ends in a point over its forehead. The eye we can see is light blue and narrowed. Its ears are only small, ragged tufts. Two long, pale claws show on each front paw. The tail streams out behind and splits into ragged tips of cream and brown.
+
+#265 A red caterpillar with a cream belly, a long red spike on its head and a big yellow eye.
+Its front half is raised, and the tall spike on top of its head has a blunt, rounded tip. Below that spike, a short yellow horn sticks up from its forehead. Only one eye can be seen: a yellow oval with a black centre. Its snout is made of two smooth cream bulges side by side. The red back is covered in small, pointed bumps. Its feet are short white points. Two sharp yellow spikes stand up at its tail end.
+
+#266 A plump white cocoon with long, thin spikes and one red eye peering out.
+It is shaped like a cushion or a fat bean, white with pale blue shading. Curved lines run over it, as if it were wrapped in layers. Seven spikes stick out all round it, each wide at the bottom and as sharp as a needle at the tip. The red eye has a narrow black pupil and looks out from under a jagged edge, like a hole torn in the wrapping. No mouth or legs can be seen.
+
+#267 A butterfly with a round pale head, big blue eyes and dark wings patterned in yellow, red and blue.
+It flies to the left with its wings raised. Its mouth is a long black tube that hangs down and rolls into a spiral at the end. Two long black feelers with thick, leaf-shaped tips rise from its head. The wings are dark grey with a yellow border along the top, long yellow panels like petals, a red patch above them, and smaller blue and red panels below. A thin tail with an oval tip trails from the lower wing. The body is small, grey and white, with tiny round white hands and feet.
+
+#268 A pale purple cocoon with long, thin spikes and one red eye set in its side.
+It is a smooth, wide oval, like a cushion, with a few curved lines wrapped round it. Seven spikes stick out in all directions, each wide at the bottom and needle-sharp at the tip. The eye is round but cut off by a slanting edge at the top, which makes it look cross. It is red with a narrow white pupil, and lies in a darker purple hollow. No mouth, legs or arms can be seen.
+
+#269 A plump purple moth with ragged green wings and a wide, cheeky grin.
+Its body is a smooth purple egg shape, tilted to one side, with a jagged purple frill at the lower end. The yellow eyes are odd: the one we see fully is a yellow patch with three black dots in it instead of a pupil. Two fat, ringed, cream-yellow feelers stand on its head. The wings are green with a darker green edge, cut into strips, and marked with red rings and ovals. Its short red arms and feet are round at the ends, like beads.
+
+#270 A blue creature like a duck or a beetle, almost hidden under a huge green lily pad that it wears on its head.
+The leaf is much bigger than the creature itself. It is round and flat, with an upturned rim like a tray, a deep notch cut out of the edge, and darker green triangles inside. Under the rim we can see a wide, flat yellow beak and the lower half of one round white eye with a black pupil. The body is low and smooth, with short, rounded stubs for feet.
+
+#271 A green creature on two legs with a grumpy face and a lily pad worn like a big, tilted hat.
+The leaf hat has a thick rim and a notch cut out of its edge. The face is pale blue-green, with a wide red upper lip that droops at the corner. The eye we can see is white and half closed, with a tiny pupil. Its body and legs are bright green. The arms are pale blue-green, and get so wide towards the hands that they look like loose sleeves. They hang down almost to the ground. Its hands and feet have pointed pink-red claws, four on each hand and three on each foot.
+
+#272 A cheerful, dancing creature like a fat duck, wearing a leaf like a wide green Mexican hat.
+It kicks one leg out to the side and lifts both hands, with its orange beak wide open in a loud, happy shout. Its eyes are small white ovals with black pupils. The body is shaggy and cream-yellow, with brown zigzag lines running across it, like a poncho. The hands, legs and the skin round its eyes are green. Each hand has two short black marks, and there is one on the sole of the lifted foot. The hat has a jagged, upturned brim, with a brown and yellow top shaped like a small pineapple.
+
+#273 A round brown acorn with big, sleepy eyes, two short feet and a grey cap.
+The cap covers the top half like a helmet. It is smooth and dark grey, with rings running round it, a thick rim, and a short stalk sticking up from the middle. Just under the rim are two large eyes, half hidden, each a thick black ring on a pale yellow patch. It has no arms, and no mouth can be seen. The brown body narrows to a small point at the bottom. The feet are round cream balls.
+
+#274 A brown, wooden-looking imp with a long, sharp nose and a green leaf growing from the top of its head.
+It stands with its feet apart and both fists raised beside its head, like a strongman showing off his muscles. A cream mask covers the upper half of its round face, and the pointed nose grows out of it, aiming up and to the left. The eyes are narrow and stern, and the mouth is a small pink oval. Its chest is bare and brown. The upper legs are two big cream balls, like puffed-up shorts, above thin ankles and brown feet with toes. The leaf curves away to the right.
+
+#275 A wild-haired goblin of brown wood, with a mane of white hair and leaves for hands.
+It bends forward, glaring with a narrow yellow eye ringed in black. Its nose is long, brown and pointed, like a carrot. Two tall, pointed brown ears stand up from the hair. The thick white mane covers its head and falls down its back to the ground, ending in ragged points. Its arms are thin and wooden, and each hand is a fan of three big green leaves. The legs are bulging and brown. Each foot looks like a wooden sandal standing on a tall block.
+
+#276 A plump, dark blue bird with a red face, a white belly and a determined stare.
+It stands with its head turned to the left. Its forehead and throat are red, and its eyes are large and black with a stern slant. The beak is short and yellow. The back, wings and top of the head are dark blue, almost navy, and the belly is pure white. Its short dark feet have pale yellow claws. The tail is split into two long, pointed feathers that stand up behind it.
+
+#277 A sleek, dark blue bird with a red throat, a white belly and a very long, forked tail.
+It stands upright with its chest pushed out, looking to the left with a narrowed eye and a confident look. The forehead, cheeks and throat are red, with a dark blue band shaped like a V across the neck. Pointed blue feathers sweep back from its head like a crest. Its beak is short and yellow. The wings are folded, and their long tips reach out behind. The legs are pinkish red, with black claws. Two straight, thin tail feathers point up behind it, blue at the bottom and red further up.
+
+#278 A white seagull gliding on very long, narrow wings, with a blue band across each wing.
+Its wings are stretched out straight, each much longer than its body, and split into two points at the tip. The head is round, and the eyes are just two short black lines, so it looks half asleep. The beak is big and slightly hooked, orange near the face and black at the end. Two small points of feathers stick up at the back of its head. The short tail fans out behind, white with light blue near the tips, and one small orange foot shows under it.
+
+#279 A white and blue pelican with an enormous yellow beak, so big that it hangs almost to the ground.
+The lower half of the beak is a deep, round bag that is larger than the rest of the bird, and it hides most of the body. The upper half is thin and pointed. The beak is open a little, showing pink inside. The eye we can see is black, split by a white line across the middle. The top of the head is light blue, and the back of it runs out to a point. The wings hang down like arms, each ending in three thick, rounded blue feathers like fingers. Tiny blue feet peep out under the beak.
+
+#280 A shy, white, childlike figure with green hair like a bowl, which hides its eyes.
+The hair covers most of its head and looks like a helmet or a mushroom cap. Two flat, rounded red horns stick up out of it, the front one much larger. Below the hair we can only see a small, slightly open mouth. One arm is lifted to its chin, as if it were worried, and the other hangs down. The arms are smooth, with no fingers. Its lower body spreads out like a white gown that is too long for it, trailing on the ground behind.
+
+#281 A slender figure like a ballet dancer, with long green hair, two red horns and a white skirt like a tutu.
+It balances on the tips of its toes, with its legs close together and its hands held in front of its waist. The green hair hangs down in two wide bunches, one on each side, cut straight across at the bottom. A big fringe hides half of the pale face, so only one large red eye can be seen. The horns are flat and pointed, one on each side of the head. The upper body and thin arms are white. The skirt stands out all round in stiff pleats, and the long legs are green.
+
+#282 A graceful figure like a lady in a long, flowing white gown, with short green hair and thin green arms.
+It leans gently with its arms spread, and the gown sweeps out far to the left as if blown by the wind. The inside of the gown is green. The hair is smooth and round, curls in around the face and covers one eye. The other eye is red. The face is white, with pointed edges at the side. A red shape like a fin sticks out from the middle of its chest, and part of another shows at its back. The hands are slim and green, with pointed fingers.
+
+#283 A light blue insect like a pond skater, with a round body, four long thin legs and a yellow cap with a spike.
+Its body is a smooth, flattened ball, with the face on the front. It has two shiny, round black eyes and a pink patch under each one, like blushing cheeks. No mouth can be seen. The top of the head is yellow, and a curved, pointed spike grows from the middle, like the tip of a party hat. The legs spread out wide, two on each side, and narrow to sharp points.
+
+#284 A pale blue flying insect with two large orange, half-round wings, each patterned like a staring eye.
+Its two upper wings are lifted and spread. Each is a half circle with a dark purple centre, a white ring round that, and an orange outer edge with white notches. Together they look like a pair of angry eyes. Behind and below them are four narrow, pale blue wings shaped like diamonds. The top of its round head is drawn out into a long, thin spike. Its real eyes are tiny black rings with white centres, one at each side of a big orange patch in the middle of its face. No legs can be seen.
+
+#285 A squat beige mushroom with green spots and a very grumpy face.
+Its body is one wide, round cap, drawn together at the top into a tuft with three rounded points. The face is made of a few thin lines: a long, straight brow, two small upright slits for eyes, and a mouth turned down like a tent. Four green spots of different sizes can be seen on it. The lower edge of the cap spreads out in rounded flaps, like petals or a frilly skirt. Under it, the body is dark green, with two round green feet.
+
+#286 A green and cream two-legged creature with a mushroom cap on its head and a long tail that ends in green balls.
+Its head is cream and beaked like a bird's, with a round black eye and a serious look. The cap is green on top and beige underneath, and a red ball with a black dot sits on its rim like a second eye. Round its thin neck is a collar of cream petals. The body and legs are smooth and green. Two red claws, like the halves of a nut, show on each side of its chest in place of arms, and each foot has two large red claws. The cream tail curves up behind it.
+
+#287 A lazy beige sloth lying flat on its belly, with a silly, sleepy smile.
+Its arms and legs are stretched out limply along the ground, and one hand rests on top of its head. The eyes are half closed under heavy pink lids, with a thick brown ring round each. The nose is big, oval and pink. Ragged tufts of fur stick up on its head and back, and two brown stripes cross its back. Its hands and feet have large white claws. The thick tail curls up and round behind its head, almost in a full circle.
+
+#288 A white, wild-looking ape or sloth in the middle of a scream, with one long arm thrown high in the air.
+It leans forward on bent legs, with its mouth stretched wide and small fangs showing in both jaws. A red tuft like a flame rises from its forehead, just above a small red nose. Its glaring eyes have brown rings round them, and its lower lip is brown. The raised hand has two long, dark claws and a round red pad on the palm. The other arm hangs down in front, also with dark claws. Its fur is ragged on its cheeks and chest, two brown marks show on its back, and its short, bushy white tail points out behind.
+
+#289 A huge, fat brown ape lying on its side, propping its head up on one hand.
+It looks completely idle, with its other hand resting on its belly. The face is beige, with a large pink snout like a pig's, small half-closed eyes and thick, heavy brows. Two short white fangs stick up from its lower jaw. A jagged ruff of white fur surrounds its neck and chest, and a white tuft stands on top of its head like a tied knot of hair. Its arms and legs are covered in shaggy brown fur that ends in points, with bare beige hands and feet.
+
+#290 A white insect that crawls low on the ground, with greyish-brown front legs shaped like shovels.
+Its body is smooth and rounded, divided into plates like a suit of armour. The head is a plain white shell with a zigzag line across the forehead, like a cracked egg. The eye we can see is black with a thin green ring in it. Two long, thin white feelers hang down from its face to the ground, like a drooping moustache. A tiny green and white wing stands up on each side of its back. The back leg we can see is long, thin and bent.
+
+#291 A yellow and black flying insect with staring red eyes and clear wings tipped with red.
+It hovers and faces us, with its two big upper wings raised in the shape of a V. They are clear and white with dark veins, and red triangles line their outer edges. A smaller pair of plain, clear wings sits below. The head is like a shiny yellow helmet with two short, pointed horns, and a black mark runs up over its forehead. The round red eyes have white centres. Its body is black. The two front legs are grey and flat, like blades, with small yellow tips.
+
+#292 The empty brown shell of an insect, floating with a white halo above its head.
+It hangs in the air without moving a limb. The shell is light brown and yellowish, like dry leaves, with two small points on top of the head. Each eye is a yellow dome with a black dot in it, and a black line runs from the dot. No mouth can be seen. Two smooth, yellowish, oval front limbs hang against its chest. The body is greyish brown and divided into bands. Its wings are stiff, ragged and torn, like broken bits of bark. The halo is a flat white ring that is not quite closed.
+
+#293 A round, pinkish-purple creature like a ball, with big floppy ears and a worried little face.
+Its body and head are one smooth ball. The ears are long and thick, with a large yellow oval covering the end of each. One ear flops down at the side of its head, and the other sticks up and bends over. The eyes are just four short black marks each, arranged like a plus sign, as if squeezed shut. The small pink mouth is open in a wavy shape. It holds two tiny round arms against its body. Its feet are short, with yellow undersides.
+
+#294 A blue-violet creature that is nearly all mouth, stamping and shouting, with ears like round loudspeakers.
+Its open mouth is a huge, square hole that takes up most of its body, framed by thick yellow lips. Inside are a pink tongue and a dark throat, and one blunt white tooth stands at each of the four corners. The eyes are small, white and angry, squeezed in just above the lips. The two ears stand up on stalks and end in large discs with black and pink rings. It raises both fists and lifts one foot, showing a round yellow patch on the sole. Its feet have blunt white claws.
+
+#295 A big blue-violet beast roaring with a giant mouth, its head covered in yellow-tipped pipes.
+Its lower jaw hangs nearly to the ground, showing a pink tongue and a deep purple throat. Two square white teeth point down from the upper jaw and two stand up from the lower one. The eye we see best is red, small and furious. Thick pipes stick out from the top and sides of its head, blue with yellow ends, and on some the dark hole at the end is visible. Its arms hang down with clenched hands. Each foot has three rounded white claws. The thick tail ends in a wide yellow tip.
+
+#296 A plump, smiling yellow creature with dark grey hands like boxing gloves and a knot on top of its head, like a tied sack.
+It lifts one hand to its head, as if shy or proud, while the other arm hangs down at its side. Its face is wide and round, with two short curved lines for closed eyes, and a long, gentle smile. A pink ring marks each cheek. Two leaf-shaped points stick up from the knot. The body is heavy and shaped like a sandbag. A dark grey patch covers its throat and chest like a bib. It has short legs and small feet with rounded toes.
+
+#297 A massive wrestler with enormous orange hands, dressed in what looks like a yellow skirt over dark blue trousers.
+It stands wide and heavy, pushing one giant open palm towards us and holding the other up behind it. Each hand is bigger than its head, with thick, square fingers. The head is pale, with dark blue bands over the brow and a rounded pale lump on top, like a sumo wrestler's tied-up hair. One narrow, stern eye can be seen. Beside it is a round, pale lump with a dark hole in it, like a curled ear, and the raised hand hides part of its face. The upper body is pale, with an orange patch on the chest. Broad yellow flaps hang round its waist. Its orange feet are small.
+
+#298 A blue mouse sitting on a big blue ball, which is the end of its own tail.
+The ball is as big as the rest of the creature and as smooth as a balloon. A thin black tail, bent in sharp zigzags, joins it to the mouse's back. The head and body are one round shape, with large round ears that are pink inside. It has oval, dark blue eyes, a white spot on each cheek and a small, wavy pink mouth, which makes it look unsure of itself. It holds up two small, rounded arms with no fingers.
+
+#299 A blue stone statue, like a carved stone head on short legs, with a huge red nose.
+It is made of flat, angular surfaces, like roughly cut rock. The nose is bright red and sharp-edged, and juts far out to the right like an arrowhead or the needle of a compass. The one eye we can see is a white curved line in a black hollow, so it looks closed. Its arms are thick stone blocks, one across its front and one stretched out behind the nose. There are round black holes on its side, on the end of one arm and under its raised foot.
+
+#300 A pink and cream kitten with a big round head, a contented smile and a tail like a pincushion.
+Its eyes are closed in two happy curves above a tiny nose. The face is cream, with a round pink patch that dips down on the forehead. Its ears are large and pink, dark purple inside, and split into three points at the tips. The body is much smaller than the head, pink on the back and cream below, with short, pointed legs. The thin tail rises on the left and ends in a big pink oval, with three pins sticking out of the top, each with a cream ball on its end.
+
+#301 A slim, elegant cream-coloured cat with a purple headdress and a thick purple collar.
+It stands facing us on long, thin legs that narrow to points. The purple part on its head sweeps out wide to both sides, like a jester's hat, and each side ends in three points. Under it are the black insides of its ears. The face is cream, wide and pointed at the cheeks, with dark, shiny eyes and a small, calm smile. The collar is two plump purple cushions, and two little purple balls stick out on each side of it like hatpins. The thin tail curves up and ends in a purple tip like a tulip bud.
+
+#302 A thin purple imp with large, sparkling gemstones in place of eyes.
+It creeps forward on bent legs, reaching out one long arm to the left. Its head is big and smooth, and the two eyes are pale blue-white, cut into flat faces like diamonds. It has no mouth that we can see. Its ears are tall and sharp, with ragged edges. A red gem sits in the middle of its chest, and part of a blue one shows on its back. The body is very lean, with sharp claws on its hands and feet.
+
+#303 A small yellow and black girl-like figure with an enormous black jaw growing from the back of its head.
+It stands with its back to us, looking round to the right. The giant jaw hangs down to the ground on the left and is larger than the whole body. The jaw is open, pink inside, with sharp white teeth above and below, and a big yellow oval on top like an eye. The small face is yellow and round, with a red eye. A long black lock of hair falls at the side of it. The body looks like a yellow dress with a pleated skirt and wide sleeves, and the hands and feet are black.
+
+#304 A stubby four-legged creature in grey-white armour, with a helmet-like head and a bright blue eye.
+Its head is one big, smooth, rounded shell of steel, larger than the rest of it, with no mouth to be seen. The eye that shows is round and blue, set deep in a wide black hole. Two more round black holes are cut in the shell, one above the eye and one below. The body is dark grey underneath, and a second plate of armour covers its back, with a blunt spike on top and one black hole. Its legs are short, white and shaped like cones, without toes.
+
+#305 A heavy four-legged beast in white steel armour, with a row of spikes along its back.
+It stands low and wide on thick legs, with its mouth open in a growl, showing pink inside and two small white fangs in the lower jaw. A large white plate covers its head like a helmet, rises to a peak at the top, and has several round black holes in it. One narrow blue eye looks out from under its edge. Behind the head come four more white plates, each with a tall point and one black hole, getting smaller towards the back. The body between is dark grey metal. Each leg has a white band like a cuff, and each foot has three white claws.
+
+#306 A towering armoured monster standing on two legs, with a horned steel helmet for a head.
+Its body is dark grey, covered in thick plates like the armour of a knight. The head is white, with two long horns pointing forward from the forehead and a sharp snout that is almost a third horn. The mouth is open, and the edges of the jaws are cut in zigzags that act as teeth. One small blue eye glares under the helmet. A dark spike rises from its shoulder. It has white bands round its wrists and thighs, and three white claws on each hand and foot. Its thick, dark tail lies on the ground behind it.
+
+#307 A blue and grey-white figure sitting cross-legged, like somebody meditating.
+Its legs are folded, with its feet together in front. Its arms are held out over its knees, with the finger and thumb of each hand almost touching. The top of its head is large, smooth and pale, and rises to a soft point like an onion or a garlic bulb. On each side hangs a round, rolled-up shape like a snail shell. The eyes are large and dark under a stern brow, with small pink marks on the cheeks and an open pink mouth. The arms, chest and legs are light blue, and the hips and feet are pale grey.
+
+#308 A thin, pale grey dancer with very wide, balloon-like red trousers and a red cap.
+It poses on the tip of one foot, with one hand laid on top of its head and the other arm stretched out to the left, the hand hanging loosely. The red cap covers the top of its head, with a drop-shaped knob standing on top, a hanging flap at each side like an ear, and three small yellow dots on the forehead. The eyes are large and dark, and the thick lips are pink. Its chest and neck are extremely thin. The trousers are as round as two big balls, with a yellow patch on each knee and a yellow rim at the waist.
+
+#309 A green dog-like animal with yellow markings, crouched forward and barking angrily.
+Its head is long, with a big, flat crest that sweeps back over its neck like a helmet. The mouth is wide open and pink inside, with small white fangs in the upper and lower jaws. The eye we can see is white and black under a heavy brow. A yellow band runs along the top of its snout, round the eye and back along the side of the head, with zigzag edges like lightning. The body is plain green, with short legs. At the back stand a few sharp points, and the tallest has a yellow tip.
+
+#310 A lean blue dog-like animal with a tall, pointed yellow mane that stands up like a flame.
+It stands proudly on four legs, looking to the left with its mouth closed. The mane covers its head, neck and the top of its snout, like a helmet that rises to one high, sharp peak. The lower part of the face is blue, and the eye we can see is red and narrowed. A black mark shaped like a drop sits at the side of its head. A round yellow patch with long spikes covers each hip. Yellow fur circles its front ankles, and its feet have white claws. The blue tail is stiff, sharp and bent like a lightning bolt.
+
+#311 A cheerful cream-coloured creature like a rabbit, with long red ears and a red tail shaped like a plus sign.
+It skips along on one foot, its small mouth wide open in a happy laugh. The ears are long and flat, joined to the head by small cream balls, and one of them is bent in the middle. It has shiny, oval dark eyes. Each cheek has a red circle with a cream plus sign in it. The body is small and smooth, and the hands are red, as if it wore mittens. The tail behind it is a thick, flat red cross.
+
+#312 A gentle cream-coloured creature like a rabbit, with long blue ears and a blue tail shaped like a minus sign.
+It hops with one foot lifted and its arms held out, smiling with a closed mouth. The ears are long, flat and rounded, joined to the head by small cream balls. One stands straight up and the other leans out to the side. It has shiny, oval dark eyes. Each cheek has a blue circle with a cream minus sign, a short bar, in it. The body is small and smooth, and the hands are blue, as if it wore mittens. The tail behind it is a simple, thick blue bar.
+
+#313 A firefly standing on two legs, with a black back, a wide red collar like a hood and a glowing yellow light at its tail.
+It looks round over its shoulder with a sulky frown. The face is bluish grey, with white eyes that have yellow centres and a small oval nose. The thick red collar runs round its head and neck like a scarf or a hairstyle. Two yellow feelers with black bands curl into loops above its head. The front of its body is bluish grey with yellow stripes. Its short arms and legs are black, with red rings where they join the body. Two pale blue wings hang down its back, and the light is a round, bright ball low on its back.
+
+#314 A plump firefly on two legs, with a blue face, purple curls and a black suit.
+It stands facing us with its head a little to one side and a small, sly smile. The eyes are large, blue and tilted, with purple lids. A thick purple band frames the head like a hairstyle, rolling into a big curl at each cheek. Two short yellow feelers shaped like leaves stand on its head. The body is black, with a light blue front below a wavy yellow collar, so that it seems to wear a dress. The arms and legs are short, black and pointed, with purple rings where they join the body. Small, pale blue wings show behind it.
+
+#315 A slender green figure like a flower fairy, holding a red rose in one hand and a blue rose in the other.
+Each rose is about as big as its head. The red one is on the left and the blue one on the right. It hangs in the air with its eyes closed and a peaceful little smile. The face is pale green, and the darker green hair falls over the forehead in points like leaves. Three sharp thorns stand up from the head. A collar of two leaves lies on its shoulders, and its body is wrapped in a pointed green leaf with a yellow stripe down the front. The arms are thin and pale, and the legs are short and end in points.
+
+#316 A smooth green blob, like a stomach or a beanbag, with one yellow feather on its head.
+It lies on the ground, soft and heavy. The face is very simple: the eyes are two short black lines, and the thick, puckered lips stick out as two round bumps between them. It has very short arms. The nearer hand is just two round lumps, and a bit of the other shows as a bump on the left. Part of a black patch shows on its back. The body narrows to a short, blunt tail on the right. The yellow feather is long and pointed, and leans to the right.
+
+#317 A big purple blob of a creature with a thin yellow moustache and black diamond shapes round its body.
+It rises like a rounded hill and spreads out at the bottom into a wavy edge, like a heavy cloak or melting wax. The head is just the top of the body, with no neck. Its face is turned to the right. The one eye we can see is a tiny red dot, and the thick lips stick out like two round lumps. The two strands of the moustache hang down like bits of yellow string. The arms are short, with round, lumpy fingers. Three of the black diamonds can be seen, all in a row above the lower edge.
+
+#318 A round, fierce fish like a piranha, blue above and red below, with tall yellow spikes on its head.
+Its body is nearly all head. The red lower jaw overlaps the blue upper half in a row of jagged points, like a zip, and two big white fangs hang down over it. The eye we can see is red and white, set in black, and scowls. A yellow mark with sharp points lies across its lower jaw. Two large yellow fins stand up on top like horns, each with smaller points behind. More yellow fins stick out at the side and below. The tail fin is yellow with red edges, spread like a bat's wing.
+
+#319 A dark blue and white shark with a huge, gaping mouth full of pointed teeth.
+It rears up with its jaws open so wide that we see the dark red throat and pink tongue. Sharp white triangles of teeth stand in both jaws. The eye we can see is small and red, with three black, curved gill slits behind it. The top of the body is dark blue, and the underside of the snout, the jaw and the belly are white. A yellow mark with a sharp point sits on the forehead. The tall fin on its back has pieces missing from the edge, as if bitten, and so has the white fin below. A pointed blue fin sticks out on each side.
+
+#320 A round blue and cream whale shaped like a ball, with a broad smile full of teeth.
+Its upper half is dark blue and smooth, and the lower half is a big cream belly with long, curved grooves in it. Between the two runs a row of large, flat white teeth, side by side like piano keys. The eyes are only tiny black dots, set wide apart. Two wide blue flippers spread out at the sides like wings. The nearer one ends in a scalloped edge, with lines that make it look like a big hand. No tail can be seen.
+
+#321 A long, heavy whale shaped like an airship, blue on top and pale grey underneath.
+It hangs at a slant, with its broad, blunt head at the upper left and its body sloping down to the right. The throat is pale grey, with long grooves that run from the chin back to the belly. Its one visible eye is a tiny black dot, almost lost on the huge head. Two small blue fins with lines like fingers lie against its side, and look much too short for such a body. At the back are a thin, pointed blue tail and a small grey fin below it.
+
+#322 A tubby yellow camel with a green patch on its hump and a dull, sleepy face.
+It stands on short, thick legs without toes. The snout is large, round and cream coloured, with a small pink mouth low down on it. The eye we can see is half shut, with a thick greyish-brown ring round it. Two round ears stand on its head, with a few rolls of hair between them. The belly is cream. Its single hump is covered with a green patch with a zigzag edge, like grass on a hilltop, and there are a few small green spots beside it.
+
+#323 A heavy, shaggy red-orange camel with two humps like rocky volcanoes on its back.
+It stands on four thick legs with dark grey hooves, its head hanging low. The face is pale grey, with wide nostrils and drooping, half-closed eyes that look bored and grumpy. The fur on its forehead ends in points like a fringe, a pointed tuft stands on top, and its ears stick out to the sides. Three blue rings are painted along its side. The two humps are grey cones with flat tops, surrounded by a heap of grey boulders. A short, pointed tail hangs behind.
+
+#324 An orange tortoise with a dark grey shell, puffing smoke from its nose and its back.
+It stands on four sturdy legs with its long neck stretched up. The eyes are closed, and the mouth is a wavy line, so it looks tired or sad. Two jets of white steam shoot down from its nostrils and swell into beige clouds around its legs. A much bigger cloud of smoke rises from the top of the shell. The shell is made of angular plates like lumps of coal, with openings that glow pink and red. Grey bands run round its neck and legs, and the feet have white claws.
+
+#325 A grey piglet balancing a pink pearl on its head and bouncing on a coiled spring instead of legs.
+The body is shaped like a pear and has no separate head. Its snout is wide and flat, with two narrow nostrils. It has small, shiny black eyes and a pink oval on each cheek, and it looks up with an anxious expression. The pearl is large and shiny, and rests between its two pointed ears. The arms are tiny, like short flippers. Under the body, a grey tail winds round and round like a metal spring and ends in a thin tip.
+
+#326 A purple and black pig on two legs, dancing with a cheeky smile, with shiny black pearls on its body.
+It lifts one foot and swings its arms like somebody showing off. The face, neck and chest are light purple, and the snout is round and pink. It looks sideways at us and shows its white teeth. The ears are large, black and pointed, pink inside. Two black pearls sit on top of its head and a third on its belly. The arms, legs and round lower body are black, like baggy clothes, and the fingers and toes are light purple. A long pink tail curls in a big loop behind it.
+
+#327 A cream-coloured bear with rabbit-like ears, red spots and black spirals for eyes.
+It staggers along with its arms out and its head tilted, as if it were very dizzy. Each eye is a black spiral, and there is another spiral on each of its long, upright ears. Under them is a tiny black nose and a silly, crooked smile. Large red spots cover parts of its face and ears, and none of them quite match. The arms are red, and a wide red band runs round the lower body. Its feet are short, round and cream.
+
+#328 An orange creature with an enormous round head and a small body on four stubby legs.
+The head is like a big smooth ball, much larger than the body. A long zigzag line runs across it from the top to the side. This is its closed mouth, like the jaws of a steel trap. The one eye we can see is a black oval with a white star in it. The body is low and rounded, like a tortoise without its shell, and a pale grey band runs along its lower edge above the legs. The legs are plain, short tubes with flat ends.
+
+#329 A pale yellow dragonfly with green, diamond-shaped wings and big green eyes.
+It crouches on the ground, facing down to the left. Its round head has two large, shiny green eyes with black centres, one at each side. Two long, thin points stick out from the front of the head, like feelers or horns. The wings are bright green with thick dark grey borders, and look like panes of stained glass. A white ball sits where each wing joins the body. The legs are thin, dark grey and jointed, each ending in a wide fork. The body is ringed, and two more small green wing shapes grow at the end of the tail.
+
+#330 A slim, light green dragon with red-rimmed wings and large red covers over its eyes, like goggles.
+It hovers with its long tail curled below it. The head is small, and two long green feelers sweep back from it to the right. The eyes are hidden behind shiny, red, see-through domes, one on each side of the head. It has a thin neck, tiny hands with white claws, and short legs that dangle. The wings are diamond-shaped, light green inside a wide red border. Dark green bands circle the tail, which ends in a small fan of three green diamonds edged in red.
+
+#331 A round green cactus with thick, thorny arms and a yellow flower like a crown on its head.
+Its body is a ball that is both head and belly. The eyes are white with small dark centres, each set in a large black patch. Below them is a row of five round black holes, the middle one largest, which make it look like a scarecrow with a gap-toothed grin. Dark green thorns stick out from the sides of its head. The arms are long, thick and round at the ends, like clubs, with more thorns on them. Dark green diamonds mark its front. It stands on two pointed feet like large thorns.
+
+#332 A sinister green cactus shaped like a scarecrow, with arms spread wide and a pointed hat pulled down over its face.
+The hat is part of its head: dark green, tall and three-cornered, with a small star shape at each point. In its shadow one yellow eye glares out of a black hollow. A row of black dots curves below it like a wicked grin. The body is pale green, thick and shaped like a person with a wide lower half, with no hands or feet. Dark green thorns run along the tops of its arms and down the outsides of its legs, and a line of flat, diamond-shaped ones runs down its front like buttons.
+
+#333 A round, bright blue bird with two fluffy white clouds in place of wings.
+Its body and head are one small ball, about as tall as each of its wings. The wings are spread out and look as soft as cotton wool. It has shiny black eyes set wide apart, and a rounded white beak, slightly open, which gives it a friendly look. Two long blue feathers rise from the top of its head and curve outwards like feelers. The feet are tiny and pale, tucked up under its belly. The short blue tail is pointed and hangs down behind.
+
+#334 A blue bird with a long neck, its body wrapped in a huge, fluffy white cloud.
+Only the neck, head, feet and tail stick out of the cloud, which looks like a thick ball of cotton wool. The head is small and round, with dark oval eyes and a short white beak. A puffy white patch covers each cheek. Two very long, wavy blue feathers like ribbons grow from the top of its head and trail to the right. Two blue feet with spread toes show at the lower edge of the cloud. The tail is made of five narrow, straight blue feathers.
+
+#335 A white-furred animal like a mongoose, standing on two legs, with bold red markings and long black claws.
+It stands square and heavy, glaring to the left with pink eyes and a bad-tempered mouth. A red mark like a scar cuts across one eye and runs into the ear on that side, which is all red. The other ear is white. Both ears are long and end in ragged points. A red zigzag like a lightning bolt runs over its chest. The lower arms are red and shaggy, and each hand has two long black claws that hang down. The legs are short and white, and the big white tail splits into long points.
+
+#336 A thick, dark blue-black snake with yellow plates, long red fangs and a tail like a sword blade.
+It moves to the left with its body raised in big humps and its head held high. Two very long, curved red fangs hang from its upper jaw. The eye we can see is red and half closed. Yellow plates cover the top of its head, and a purple band runs along the side of its face. More yellow plates, some with a round bump in the middle, lie on its back and along its lower edge, and a purple mark like a scar crosses its neck. The tail stands up behind it, and its flat, sharp tip is red along one edge.
+
+#337 A pale stone in the shape of a crescent moon, with a beak and one round red eye.
+The two points of the crescent face left, and between them a sharp beak sticks out from the inner curve. A straight black line, its mouth, runs along the beak to the eye. The eye is large and red with a black slit in the middle, and lies in a wide black ring. The stone is a dull yellowish beige, with round craters of different sizes, like the real moon. It has no body, arms or legs besides this.
+
+#338 A round orange-brown rock like a small sun, with eight yellow stone rays sticking out all round.
+The rays are rough, pointed and slightly twisted, like flames carved in stone, and no two are quite the same. Small yellow lumps are scattered over the front of the ball. It has two round yellow eyes, each with short black lines around it like stiff lashes or the rays of a child's drawing of the sun. Each eye is crossed by a black band with a small red spot in the middle, which gives it a cold, sleepy stare. It has no mouth, arms or legs.
+
+#339 A long, smooth grey fish like a loach, with a black zigzag along its side and blue fins.
+Its body is a simple tube, blunt at the front and the same thickness all the way. At the front of its face is a blue ball with two long, thin blue whiskers curving up from it, and two short, forked ones hanging down. There is a tiny black dot on the ball, and another on the grey head just behind it, which looks like an eye. An oval blue fin with three black spots stands on its back, and two smaller blue fins with a black spot each hang below. The tail fin is wide, round and blue, like an open fan.
+
+#340 A plump, dark blue catfish with thick light blue lips and two very long yellow whiskers.
+It sits on its belly with a wide, blank face. The eyes are round and white, with pinprick black pupils, set far apart. The lips stretch across the whole head, and a thick blue drop hangs down at each end. The whiskers rise high in a curve and roll up into a curl at the tips. A yellow zigzag mark like a letter W sits on its forehead. The belly is tan. Its side fins are dark and rounded like paddles. The fin on its back is light blue with three black spots, and the tail is light blue and shaped a little like a heart.
+
+#341 An orange crayfish with a surprised stare, holding up two big rounded claws like boxing gloves.
+It is raised at the front, so we see its cream-coloured belly, which is divided by curved lines. Three long, sharp orange spikes stand up on its head like a crown. The eyes are large, oval and white, with tiny black dots in the middle. The claws are shut, orange on the outer half and cream on the inner half, with a jagged line where they meet. Several short, pointed orange legs hold it up. Behind it lies a flat orange tail with a pointed end.
+
+#342 A red lobster-like beast with a big yellow star on its forehead and two open, threatening claws.
+It stands upright, with one claw raised on the right and the other held low on the left. Both claws are red and cream, black inside, with jagged edges like toothy mouths. The star has five points. The eye we can see is small, white and round, set in a black hollow. The front of its body is cream, with two blue stripes like arrows pointing down, and red zigzag edges. It walks on two thick red legs with white claws, and smaller pointed legs hang between them. A red tail sticks out behind.
+
+#343 A sandy beige clay toy like a spinning top, balanced on a point, with a sharp cone on its head.
+It has no legs, and its body narrows to one spike underneath. The head is wide and round, larger than the body. Its eyes look like closed, bulging lids, with a thick red line curving over both of them like joined eyebrows. The body has another round bulge in the middle, circled by a red ring with a red line running off to the side. The two arms are flat, curved strips with straight ends, spread out like the arms of a dancer.
+
+#344 A round black clay figure with a row of pink eyes running round its head.
+The head is a wide, dark dome with a blunt knob on top. We can see four of the eyes: large, round and pink, each with a short black line for a pupil, some lying flat and some upright. A wavy white band runs above them, and beige pegs like teeth hang between them. The body is a black ball, painted with white rings around yellow dots, like more staring eyes. The arms are short, black and swollen, and narrow to blunt points like the spouts of a teapot. The feet are two small stubs.
+
+#345 A purple sea creature like a flower in a vase, with eight pink tentacles spread like petals.
+The tentacles grow in a ring round the top and curve outwards, darker pink at the tips. In the middle of them is a black, shadowy hollow with two yellow spots like eyes. Below, the body is a round purple cup with yellow lines and yellow rings painted on it. It stands on a thin yellow stalk, which goes down into a wide purple foot. The foot spreads out over the ground in four short, blunt stubs, like roots.
+
+#346 A green sea creature with a long, bent neck, a round head with a wide grin, and pink tentacles like petals.
+The neck rises from the body, bends over like a hook, and lets the head hang forward. The pink tentacles fan out round the back of the head, darker at the tips. On the face are large yellow rings with green inside, which look like eyes. The mouth is a wide black curve, and a yellow spot shines inside it at one end. A band of yellow rings circles the lower neck. The body is broad and heavy, with a yellow oval pattern at the front and thick, blunt stubs for feet.
+
+#347 A green and grey insect-like sea creature with round eyes on stalks and rows of white wings with red tips.
+We look at it from above and in front. The body is an oval green shell with grey bands across the middle. Four narrow, feathery wings spread out on each side, like the oars of a boat. The front of its head is covered by a black shield with two red marks, which are easily mistaken for angry eyes. The real eyes are black and white balls that stick out at the sides. Two curved green arms with sharp dark claws reach forward. The tail ends in two long, dark grey spikes.
+
+#348 A blue armoured beast on two legs, with yellow edges to its armour, large curved claws and small red-tipped wings.
+It stands like a heavy lizard with a thick tail. The front of its head is a black shield with two red marks that look like eyes. The real eyes are white with a thin black line, and sit in pointed blue shapes at the sides, where we would expect ears. Three white wings like feathers stick out on each side of its long neck. The arms are blue plates, each ending in one long, dark claw. It has dark round knees and white claws on its feet. Two dark spikes stand on the end of the tail.
+
+#349 A shabby brown fish with thick pink lips, blank eyes and ragged blue fins.
+Its body is tall, flat and oval, light brown with uneven darker brown patches. The lips are swollen and turned down in a sad pout, with two dark, pointed marks above them like a scrap of moustache. The one eye we can see is a big white oval with a tiny speck in it and a thick black ring round it. The fin on its back is tall and narrow, with a long hole through it. The tail fin is torn and full of notches. Two smaller blue fins stick out low down at the front.
+
+#350 An elegant, cream-coloured sea serpent with long red hair-like ribbons and a blue and red tail like a fan.
+The front half of its body is smooth and cream, lying in a wide loop, with the slender neck rising from it. The head is narrow and rises to a tall, blunt point. The eye we can see is dark red, and above the eyes grow two long, thin red feelers that curve up and out like a heart. A long, flat red ribbon hangs from each side of the head, ragged at the end. The back half of the body is blue with red patches and black lines, like stained glass. The tail stands up and opens into four blue blades, each with a red oval in it.
+
+#351 A round, pale grey creature like a cloud or a drop of water, with a white mask round its eyes.
+The head is a large ball, and the top is drawn up into a curved wisp, like a curl of whipped cream. The white mask is shaped like a pair of goggles, and the eyes in it are big, black and shiny. Below them is a small, rounded grey mouth like a beak. Under the head are two smaller grey balls side by side, where we would expect a body, and a short, pointed wisp like a tail. It has no arms or legs.
+
+#352 A green chameleon with a red zigzag stripe round its belly and a tail curled into a big spiral.
+It balances on one leg and lifts the other foot towards us, with both arms stretched out to the left. A frill with sharp points stands up on its head like a crown, green on one side and yellow on the other. Yellow lines run down its face and circle the eye we can see, which is green with a small black centre. The mouth is a wide yellow line, turned down at the corner. Its fingers and toes end in pale yellow claws. The tail is as large as its whole body and is rolled up as neatly as a snail shell.
+
+#353 A small ghost like a purple-blue cloth hung over a ball, with a horn on its head and glaring eyes.
+It floats, with the wavy end of its body trailing behind like a sheet in the wind. The horn on top is tall and blunt, with folds running down from it. The eyes are very large and slanted, with thick black outlines. Each one is striped in light blue, purple and yellow, the yellow part nearest the middle of the face. The mouth is only a thin, crooked line under the eyes. It has no arms or legs.
+
+#354 A dark grey living doll with red eyes and a grinning mouth closed by a golden zip.
+The zip runs across the whole face like a row of yellow teeth, with the pull tab hanging down on the left. The eyes are red with narrow black pupils, and look out from under ragged lids. Three points stand on its head: one tall one in the middle and a short one at each side like an ear. A long, dark purple piece of cloth hangs from the back of the head and ends in a zigzag. The body is thin and limp like a rag doll, with wide, floppy arms and short, pointed legs. A yellow star-shaped tail sticks out on the left.
+
+#355 A ghost in a dark grey hooded cloak, wearing a white skull like a mask, with one glowing red eye.
+The skull is pointed at the top and has a few square teeth along the bottom. Its eye holes are large and round. In the one turned towards us shines a round red light with a white centre, and only the edge of the other can be seen. The cloak covers everything else and ends in ragged waves, with no feet to be seen. The top of the hood is twisted into a wisp like smoke. A pale mark like a pair of crossed bones shows on its back.
+
+#356 A heavy grey ghost wrapped in bandages like a mummy, with one round red eye in the middle of its face.
+Its body is shaped like a bell and ringed all the way down with flat bands. The eye is red in a wide white circle. Below it, square flaps stick out like a row of big teeth. The top of the head is tied into a knot of beige cloth, with a loose end blowing to the right. Two large beige hands with thick, square fingers hang in front of its body, as if it were about to grab somebody. On the right a long, flat strip of beige cloth hangs from the shoulder and ends in a ragged point. The legs are short and thick.
+
+#357 A brown long-necked dinosaur with huge green leaves for wings and a bunch of yellow bananas under its chin.
+It stands on thick, short legs with yellow toenails. The neck is long and curves forward and down like a hook, so that the head hangs in front of it. A pointed green leaf covers the head like a helmet, and the open mouth below it smiles, pink inside. The bananas hang at its throat like a beard. The wings on its back look like the leaves of a banana tree, broad and dark green, with a rib down the middle and torn tips. More pointed leaves lie round the bottom of its neck like a collar.
+
+#358 A pale, floating creature like a glass wind chime, with a round head and a long, flat body like a strip of paper.
+The head is a white and light blue ball that looks shiny and hollow, like a bell. A flat yellow disc sits on top like a button to hang it by. The eyes are two small yellow dots, joined by a thin curved line for a smiling mouth. Red patches mark both sides of the head, and a few small, rounded pale points stick out below them, like tiny hands. The body hangs down from a thin neck, white at the top, then light blue, and red at the wavy lower edge. It has no legs.
+
+#359 A white-furred animal like a big cat or wolf, with a dark blue face and a curved horn like a sickle.
+It steps forward on four slim legs and looks at us calmly. The horn is dark blue and grows from one side of its head, curving up and over to the right. The fur on top of its head is smooth and round, hangs down on one side of the face, and has a dark blue oval on the forehead. The eyes are red. Thick white fur hangs from its neck and chest like a lion's mane, with ragged ends. The feet have dark blue claws. The dark blue tail stands up behind it, thin at the root and shaped like a curved blade.
+
+#360 A light blue creature laughing with its eyes squeezed shut, with floppy ears as long as arms and a black tail.
+The head is large and round, and a thick, rounded lump on top falls forward like a quiff of hair. The eyes are two black, upside-down V shapes. The mouth is wide open and red inside, with a wavy upper lip. The long, flat blue ears hang from the sides of the head and bend out at the ends. The body is much smaller than the head, with a zigzag edge like a little skirt, and two round feet. The black tail lies on the ground on the right, with a white spot like an eye on its flat end.
+
+#361 A small, dark creature wrapped in a pointed yellow straw coat, with glowing blue eyes and big white teeth.
+The coat is shaped like a triangle or a tent and covers it from the top of the head almost to its feet. It is open at the front, and the opening has an orange border. Inside, the face is black, with two small, round, light blue eyes. Below them a broad row of square white teeth is clenched, as if it were shivering or grinning. Two round black hands are held close together in front of its chin. Its two feet are black and rounded too, and it has no neck to be seen.
+
+#362 A floating black ball of a head, covered in a shell of ice with holes in it, with two black horns.
+The shell is white with a purple tint, and looks like a hockey mask or a skull. Through the holes we can see the black rock beneath. The eyes are light blue and narrowed in a furious stare. Below them, a row of large white teeth is clenched in a black mouth. A dark, square patch sits on the forehead between the eyes. The horns are thick and sharp, black with grey faces like cut stone, and point up and out to the sides. It has no body, arms or legs.
+
+#363 A round blue seal shaped like a ball, with a cream belly and two little fangs.
+It rests on its huge, round belly with its head lifted. The back and head are blue, and the head is not separate from the body. It has shiny black eyes, small round ears and a wide snout with a gentle look. The two white fangs point down from the upper lip. Three white spots can be seen on its side. The front flippers are short and cream, and stick out like little feet. The blue tail flippers lie flat behind it.
+
+#364 A light blue seal with a cream chest and a huge white moustache like two open fans.
+It sits upright on its front flippers with its head held high, like a dignified old gentleman. The moustache spreads out on both sides of its small nose, wider than the head itself, with stiff, separate strips at the ends. Behind it, the tips of two small white tusks show. The eyes are dark and shiny. A big cream patch covers the throat, chest and belly, and there are a few smaller cream spots at its side. The front flippers are wide, with rounded toes. The tail behind is split into two flat flippers.
+
+#365 A massive blue walrus with two long tusks and a wild white mane, roaring with its head thrown back.
+Its mouth is wide open and pink inside, and the two yellowish tusks curve down from the upper jaw. The nose is round and dark blue, and the eye we can see is small and yellow. The mane is thick and a very pale blue, almost white, and surrounds the face and the back of the head. Its edges are cut into little notches, like pieces of a jigsaw or ice crystals. Two white bands circle the neck. The body is long and heavy, a deep blue with lighter patches. It leans on strong flippers, and its tail flippers have a white stripe across them.
+
+#366 A blue clam shell standing open, with a round pink creature sleeping inside.
+The shell is dark blue outside and black inside, with a white rim cut in square notches like the teeth of a cogwheel. In the middle sits the pink head, as smooth and round as a pearl. Its eyes are closed, two curved lines, and its mouth is a tiny dot. It has a pale round spot on each cheek. All round the head are light blue balls, soft and shiny like bubbles, which belong to the light blue body. That body fills the lower half of the shell like a cushion.
+
+#367 A long blue eel-like fish with a huge mouth full of fangs, and a tail that looks like a smaller fish.
+Its body winds away behind it in the shape of a letter S and gets thinner all the way. The mouth is wide open and pink inside, with three pointed white teeth in the upper jaw and two bigger ones in the lower. The eye we can see is small, round and grey, with an orange ring. White spots with orange rims line the face and the body. A large orange fin stands on the head like an open fan, and rounded orange fins run along the back like a wavy frill. The end of the tail is shaped like a little fish, with a white spot for its eye.
+
