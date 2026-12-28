@@ -39,6 +39,17 @@ public static class Msaa {
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr SendMessageW(IntPtr h, int m, IntPtr w, StringBuilder t);
   [DllImport("oleacc.dll")] static extern int AccessibleObjectFromWindow(IntPtr h, uint id, ref Guid g, [MarshalAs(UnmanagedType.Interface)] out object o);
   static IAccessible Of(IntPtr h) { var g = new Guid("618736E0-3C3D-11CF-810C-00AA00389B71"); object o; AccessibleObjectFromWindow(h, 0xFFFFFFFC, ref g, out o); return (IAccessible)o; }
+  [StructLayout(LayoutKind.Sequential)] struct Info { public int size, flags; public IntPtr active, focus, capture, menu, move, caret; public int l, t, r, b; }
+  [DllImport("user32.dll")] static extern bool GetGUIThreadInfo(uint thread, ref Info info);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  static string moves = "";
+  // Writes down where the keyboard focus goes, which is what makes a screen reader speak.
+  public static void Watch(IntPtr window) {
+    uint pid, thread = GetWindowThreadProcessId(window, out pid); moves = "";
+    var t = new System.Threading.Thread(() => { IntPtr last = IntPtr.Zero; for (int i = 0; i < 800; i++) { var info = new Info(); info.size = Marshal.SizeOf(typeof(Info)); if (GetGUIThreadInfo(thread, ref info) && info.focus != last) { last = info.focus; try { string text = Text(last); moves += " > " + (text.Length > 40 ? text.Substring(0, 40) : text); } catch { } } System.Threading.Thread.Sleep(15); } });
+    t.IsBackground = true; t.Start();
+  }
+  public static string Moves() { System.Threading.Thread.Sleep(700); return moves.Replace("\r\n", " "); }
   static List<IntPtr> All(IntPtr window) { var all = new List<IntPtr>(); EnumChildWindows(window, (h, l) => { if (IsWindowVisible(h)) all.Add(h); return true; }, IntPtr.Zero); return all; }
   public static IntPtr Find(IntPtr window, string name) { return All(window).Find(h => Of(h).get_accName(0) == name); }
   public static string Text(IntPtr h) { var t = new StringBuilder(9000); SendMessageW(h, 0x000D, (IntPtr)9000, t); return t.ToString(); }
@@ -78,9 +89,11 @@ try {
     Write-Line "Controls: $([Msaa]::Read((Get-Handle $setup)))"
     [Win]::Take([IntPtr]$setup.Current.NativeWindowHandle, "$Work\setup.png")
     Send-Press $setup 'Put an icon on the desktop'
+    [Msaa]::Watch((Get-Handle $setup))
     Send-Press $setup 'Install'
     Write-Line "Then: $(Wait-Text $setup 'is installed' 30)"
     Write-Line "Controls: $([Msaa]::Read((Get-Handle $setup)))"
+    Write-Line "Focus went:$([Msaa]::Moves())"
     Write-State 'Installed'
     Send-Press $setup 'Open Accessible Dex'
 
@@ -115,8 +128,10 @@ try {
     Start-Process "$app\Uninstall.exe" "`"/shortcuts=$Work\icons`""
     $remove = Wait-Window 'Uninstall Accessible Dex' 20
     Write-Line "Uninstaller says: $(Get-Words $remove)"
+    [Msaa]::Watch((Get-Handle $remove))
     Send-Press $remove 'Uninstall'
     Write-Line "Then: $(Wait-Text $remove 'has been removed' 20)"
+    Write-Line "Focus went:$([Msaa]::Moves())"
     Close-Window $remove
     Write-State 'Removed'
     Write-Line "Left: $((Get-ChildItem $app -Recurse -File | ForEach-Object { $_.FullName.Substring($app.Length + 1) }) -join ', ')"

@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
 namespace AccessibleDex.Installer
@@ -79,10 +80,24 @@ namespace AccessibleDex.Installer
             percent(100);
         }
 
-        internal static void Register(string folder, bool desktop, string shortcuts)
+        /// <summary>Icons and the entry in Installed apps. The app itself is in place by then, so trouble here is told and undoes nothing.</summary>
+        /// <returns>What could not be made.</returns>
+        internal static string[] Register(string folder, bool desktop, string shortcuts)
         {
-            Shortcut(StartMenu(shortcuts), folder);
-            if (desktop) Shortcut(Desktop(shortcuts), folder);
+            var missing = new List<string>();
+            void Try(string what, Action make)
+            {
+                try { make(); }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is System.Security.SecurityException || error is COMException || error is InvalidCastException) { missing.Add(what); }
+            }
+            Try("the entry in Installed apps", () => Enter(folder));
+            Try("the Start menu icon", () => Shortcut(StartMenu(shortcuts), folder));
+            if (desktop) Try("the desktop icon", () => Shortcut(Desktop(shortcuts), folder));
+            return missing.ToArray();
+        }
+
+        private static void Enter(string folder)
+        {
             using (var key = Registry.CurrentUser.CreateSubKey(Key))
             {
                 key.SetValue("DisplayName", Name);
@@ -97,18 +112,20 @@ namespace AccessibleDex.Installer
             }
         }
 
-        internal static bool IsOurs(string folder) => File.Exists(Path.Combine(folder, AppFile)) && File.Exists(Path.Combine(folder, ListFile));
+        internal static bool IsOurs(string folder) => Listed(folder).Contains(AppFile, StringComparer.OrdinalIgnoreCase);
 
         internal static void Remove(string folder, bool everything, string shortcuts)
         {
             if (!IsOurs(folder)) throw new InvalidDataException(Name + " is not in this folder: " + folder);
             var names = Listed(folder);
-            // The app first: if it cannot go, nothing else has been touched. The list last, so a second try still knows what to remove.
+            // The app first: if it cannot go, nothing else has been touched.
             File.Delete(Path.Combine(folder, AppFile));
-            foreach (string name in names.Where(name => !name.Equals(ListFile, StringComparison.OrdinalIgnoreCase))) File.Delete(Inside(folder, name));
+            // The uninstaller and the list go last, so a second try is still possible and still knows what to remove.
+            foreach (string name in names.Where(name => !new[] { ListFile, RemoverFile }.Contains(name, StringComparer.OrdinalIgnoreCase) && File.Exists(Inside(folder, name)))) File.Delete(Inside(folder, name));
             foreach (string note in Directory.GetFiles(folder, ".onj-update*")) File.Delete(note);
             foreach (string own in everything ? new[] { "Cache", "User" } : new[] { "Cache" })
                 if (Directory.Exists(Path.Combine(folder, own))) Directory.Delete(Path.Combine(folder, own), true);
+            File.Delete(Path.Combine(folder, RemoverFile));
             File.Delete(Path.Combine(folder, ListFile));
             DropEmpty(folder);
             if (!Directory.EnumerateFileSystemEntries(folder).Any()) Quietly(() => Directory.Delete(folder));
@@ -126,15 +143,41 @@ namespace AccessibleDex.Installer
         private static string StartMenu(string instead) => Path.Combine(instead ?? Environment.GetFolderPath(Environment.SpecialFolder.Programs), Name + ".lnk");
         private static string Desktop(string instead) => Path.Combine(instead == null ? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) : Path.Combine(instead, "Desktop"), Name + ".lnk");
 
-        private static void Shortcut(string file, string folder)
+        internal static void Shortcut(string file, string folder)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(file));
-            dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-            dynamic link = shell.CreateShortcut(file);
-            link.TargetPath = Path.Combine(folder, AppFile);
-            link.WorkingDirectory = folder;
-            link.Description = "A Pokédex for blind and sighted people";
-            link.Save();
+            // The scripting way to make icons fails for user names with letters from another alphabet.
+            var link = (IShellLinkW)new ShellLink();
+            link.SetPath(Path.Combine(folder, AppFile));
+            link.SetWorkingDirectory(folder);
+            link.SetDescription("A Pokédex for blind and sighted people");
+            ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Save(file, true);
+            Marshal.ReleaseComObject(link);
+        }
+
+        [ComImport, Guid("00021401-0000-0000-C000-000000000046")] internal class ShellLink { }
+
+        [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown), Guid("000214F9-0000-0000-C000-000000000046")]
+        internal interface IShellLinkW
+        {
+            void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] System.Text.StringBuilder file, int length, IntPtr data, uint flags);
+            void GetIDList(out IntPtr list);
+            void SetIDList(IntPtr list);
+            void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] System.Text.StringBuilder text, int length);
+            void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string text);
+            void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] System.Text.StringBuilder folder, int length);
+            void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string folder);
+            void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] System.Text.StringBuilder text, int length);
+            void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string text);
+            void GetHotkey(out short key);
+            void SetHotkey(short key);
+            void GetShowCmd(out int show);
+            void SetShowCmd(int show);
+            void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] System.Text.StringBuilder file, int length, out int index);
+            void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string file, int index);
+            void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string file, uint reserved);
+            void Resolve(IntPtr window, uint flags);
+            void SetPath([MarshalAs(UnmanagedType.LPWStr)] string file);
         }
 
         private static string[] Listed(string folder)

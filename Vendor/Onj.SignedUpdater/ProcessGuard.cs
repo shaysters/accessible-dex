@@ -15,7 +15,15 @@ namespace Onj.SignedUpdater
             using (process)
             {
                 if (process.HasExited) return;
-                if (!Path.GetFullPath(process.MainModule.FileName).Equals(Path.GetFullPath(expectedExecutable), StringComparison.OrdinalIgnoreCase) ||
+                string running;
+                try { running = process.MainModule.FileName; }
+                // It may close at this very moment, which is what is being waited for.
+                catch (Exception error) when (error is System.ComponentModel.Win32Exception || error is InvalidOperationException || error is NullReferenceException)
+                {
+                    if (process.WaitForExit(2000)) return;
+                    throw;
+                }
+                if (!Path.GetFullPath(running).Equals(Path.GetFullPath(expectedExecutable), StringComparison.OrdinalIgnoreCase) ||
                     process.StartTime.ToUniversalTime() != expectedStartUtc.ToUniversalTime()) throw new InvalidOperationException("The process identity changed. No process was stopped.");
                 var watch = Stopwatch.StartNew();
                 while (!process.HasExited)

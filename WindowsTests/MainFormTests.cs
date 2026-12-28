@@ -110,7 +110,38 @@ public sealed class MainFormTests
         Assert.False(Form.Caught.Checked);
         Form.Back();
         Assert.Equal("There is nothing to go back to.", desk.Said[^1]);
+        // Going back to the list from a page it does not hold stays near it.
+        Form.Links.SelectedIndex = Form.Links.Items.Cast<object>().ToList().FindIndex(one => one.ToString()!.Contains("Mega Charizard X"));
+        Form.Follow();
+        Form.Refill();
+        Assert.Equal("Charizard", Form.Current!.Name);
     });
+
+    [Fact]
+    public void Changing_a_choice_keeps_the_place_among_search_results() => Sta.Run(desk =>
+    {
+        var Form = desk.Form;
+        Form.Search.Text = "saur";
+        Form.Refill();
+        Assert.Equal("Bulbasaur", Form.Current!.Name);
+        desk.Go("Venusaur");
+        Desk.Pick(Form.Types, "Grass");
+        Form.Refill();
+        Assert.Equal("Venusaur", Form.Current!.Name);
+        Form.Search.Text = "ivy";
+        Form.Refill();
+        Assert.Equal("Ivysaur", Form.Current!.Name);
+    });
+
+    [Fact]
+    public void A_damaged_collection_is_told_at_the_start() => Sta.Run(desk =>
+    {
+        var told = new List<string>();
+        desk.Form.Tell = (_, text) => told.Add(text);
+        desk.Form.Welcome(null);
+        Assert.Contains("Collection.json", Assert.Single(told));
+        Assert.Contains("not lost", told[0]);
+    }, () => new Desk(new(CheckUpdates: false, FindNewPokemon: false), folder => File.WriteAllText(System.IO.Path.Combine(folder, "Collection.json"), "{broken")));
 
     [Fact]
     public void Marks_show_in_the_list_the_boxes_and_the_totals() => Sta.Run(desk =>

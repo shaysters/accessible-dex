@@ -8,7 +8,8 @@ internal static class Program
         ApplicationConfiguration.Initialize();
         if (UpdateWorker.Run(args)) return;
         // Two open copies would write over each other's marks.
-        using var instance = new SingleInstance();
+        using var instance = SingleInstance.Open();
+        if (instance == null) { MessageBox.Show($"{AppInfo.Name} is already open as administrator. Use that window, or close it first.", AppInfo.Name); return; }
         if (!instance.BecomePrimary()) return;
         var updates = AppUpdate.ForThisApp();
         if (!UpdateWorker.MayOpen(updates, Reopen.Normal)) return;

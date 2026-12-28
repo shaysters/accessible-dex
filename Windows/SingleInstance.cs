@@ -28,6 +28,13 @@ internal sealed class SingleInstance : IDisposable
         mutex = new(false, @"Local\" + name);
     }
 
+    /// <returns>Null when a copy that runs as administrator is open, which this one cannot reach.</returns>
+    internal static SingleInstance? Open()
+    {
+        try { return new(); }
+        catch (UnauthorizedAccessException) { return null; }
+    }
+
     internal bool BecomePrimary()
     {
         if (TryAcquire()) return true;
@@ -39,7 +46,7 @@ internal sealed class SingleInstance : IDisposable
             ActivateExistingAsync(client).GetAwaiter().GetResult();
             return false;
         }
-        catch (Exception error) when (error is TimeoutException or IOException)
+        catch (Exception error) when (error is TimeoutException or IOException or UnauthorizedAccessException)
         {
             // The first process can exit while the second is connecting.
             return TryAcquire();

@@ -8,10 +8,10 @@ It lists every Pokémon from Generation 1 to Generation 9, with their Mega, regi
 
 ## Installing
 
-It is not published yet. Once it is, there are two ways to get it. Both need Windows 10 or 11 and nothing else.
+Get it from the [latest release](https://github.com/shaysters/accessible-dex/releases/latest). There are two ways, and both need Windows 10 or 11 and nothing else.
 
-- **Setup:** run `AccessibleDex-Setup.exe` and press Install. It needs no administrator password, and the app is in the Start menu afterwards. Running a newer setup updates the app and keeps your collection, settings and downloads.
-- **Without installing:** extract the zip to a folder of its own and open `AccessibleDex.exe` there.
+- **Setup:** download and run `AccessibleDex-Setup.exe` and press Install. It needs no administrator password, and the app is in the Start menu afterwards. Running a newer setup updates the app and keeps your collection, settings and downloads.
+- **Without installing:** extract `AccessibleDex-Windows-x64-1.0.0.zip`, or a newer one, to a folder of its own and open `AccessibleDex.exe` there.
 
 Windows may say that it does not know the setup, because the app has no paid certificate. Choose "More info", then "Run anyway", and only for a setup from this page.
 

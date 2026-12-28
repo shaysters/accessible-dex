@@ -77,13 +77,18 @@ namespace AccessibleDex.Installer
             Shown += (sender, e) => { words.Focus(); words.Select(0, 0); };
         }
 
-        protected void Say(params string[] lines)
+        /// <summary>The focus stays on the button for a moment. Without that pause a screen reader takes the text for one it has already read.</summary>
+        protected async Task Say(params string[] lines)
         {
             words.Text = string.Join("\r\n\r\n", lines);
             words.Select(0, 0);
             if (!Visible) return;
-            // Leaving and coming back makes a screen reader read the new text.
-            if (words.Focused) Go.Focus();
+            if (words.Focused)
+            {
+                (Go.Visible && Go.Enabled ? Go : Leave_).Focus();
+                await Task.Delay(250);
+                if (IsDisposed) return;
+            }
             words.Focus();
         }
 
@@ -91,40 +96,42 @@ namespace AccessibleDex.Installer
         {
             if (busy) return;
             if (done) { Finish(); Close(); return; }
-            if (Work.IsOpen(Folder)) { Say(Work.Name + " is open. Close it, then press " + Go.Text.Replace("&", "") + " again."); return; }
+            if (Work.IsOpen(Folder)) { await Say(Work.Name + " is open. Close it, then press " + Go.Text.Replace("&", "") + " again."); return; }
             busy = true;
+            await Begin();
             Go.Enabled = Leave_.Enabled = Choice.Enabled = false;
             Bar.Visible = true;
             try
             {
-                Begin();
                 bool choice = Choice.Checked;
                 await Task.Run(() => Do(choice));
                 done = true;
                 Choice.Visible = Bar.Visible = false;
                 Leave_.Text = "Close";
-                Ended(choice);
+                Go.Enabled = Leave_.Enabled = true;
+                busy = false;
+                await Ended(choice);
             }
             catch (Exception error)
             {
                 Bar.Visible = false;
-                Choice.Enabled = true;
-                Say("It did not work. " + error.Message, Trouble);
+                Go.Enabled = Leave_.Enabled = Choice.Enabled = true;
+                busy = false;
+                await Say("It did not work. " + error.Message, Trouble);
             }
-            busy = false;
-            Go.Enabled = Leave_.Enabled = true;
         }
 
         protected abstract string Trouble { get; }
-        protected abstract void Begin();
+        protected abstract Task Begin();
         protected abstract void Do(bool choice);
-        protected abstract void Ended(bool choice);
+        protected abstract Task Ended(bool choice);
         protected virtual void Finish() { }
     }
 
     internal sealed class SetupWindow : StepWindow
     {
         private readonly string before;
+        private string[] missing = new string[0];
 
         internal SetupWindow(Stream zip, string folder, string shortcuts) : base("Set up " + Work.Name + " " + Work.Version, folder, shortcuts)
         {
@@ -135,26 +142,27 @@ namespace AccessibleDex.Installer
                 : new Version(before) > new Version(Work.Version) ? "You have version " + before + ", which is newer than this one. Going on puts the older version " + Work.Version + " in its place."
                 : before == Work.Version ? "Version " + before + " is already installed. Going on installs it again."
                 : "You have version " + before + ". This updates it to version " + Work.Version + ".";
-            Say(first, before == null ? "It is only for you on this computer and needs no administrator password. You find it in the Start menu afterwards." : "Your collection, settings and downloads stay as they are.",
+            _ = Say(first, before == null ? "It is only for you on this computer and needs no administrator password. You find it in the Start menu afterwards." : "Your collection, settings and downloads stay as they are.",
                 "The app checks for new versions by itself once a day. You can change that in its settings.",
                 "It is a free app made by fans. It is not made, approved or supported by Nintendo, Game Freak, Creatures or The Pokémon Company.",
                 "It goes into this folder:\r\n" + folder);
         }
 
         protected override string Trouble => before == null ? "Nothing was installed. You can try again." : "Your earlier version is still there. You can try again.";
-        protected override void Begin() => Say("Installing. This takes a moment.");
+        protected override Task Begin() => Say("Installing. This takes a moment.");
 
         protected override void Do(bool desktop)
         {
             using (var zip = typeof(SetupWindow).Assembly.GetManifestResourceStream("app.zip"))
                 Work.Install(zip, Folder, percent => BeginInvoke((Action)(() => Bar.Value = percent)));
-            Work.Register(Folder, desktop, Shortcuts);
+            missing = Work.Register(Folder, desktop, Shortcuts);
         }
 
-        protected override void Ended(bool desktop)
+        protected override Task Ended(bool desktop)
         {
             Go.Text = "&Open " + Work.Name;
-            Say(Work.Name + " " + Work.Version + " is installed. You find it in the Start menu" + (desktop ? " and on the desktop." : "."), "To remove it, open Installed apps in the Windows settings.");
+            if (missing.Length > 0) return Say(Work.Name + " " + Work.Version + " is installed, but Windows did not allow this: " + string.Join(", ", missing) + ".", "You can always open the app from its folder:\r\n" + Path.Combine(Folder, Work.AppFile));
+            return Say(Work.Name + " " + Work.Version + " is installed. You find it in the Start menu" + (desktop ? " and on the desktop." : "."), "To remove it, open Installed apps in the Windows settings.");
         }
 
         protected override void Finish() => Process.Start(new ProcessStartInfo(Path.Combine(Folder, Work.AppFile)) { WorkingDirectory = Folder, UseShellExecute = false });
@@ -166,18 +174,18 @@ namespace AccessibleDex.Installer
         {
             Go.Text = "&Uninstall";
             Choice.Text = "Also &delete my collection and settings";
-            Say("This removes " + Work.Name + " and the pictures and cries it downloaded.", "Your seen, caught and favourite marks stay unless you tick the box, so they are there if you install it again.", "Folder:\r\n" + folder);
+            _ = Say("This removes " + Work.Name + " and the pictures and cries it downloaded.", "Your seen, caught and favourite marks stay unless you tick the box, so they are there if you install it again.", "Folder:\r\n" + folder);
         }
 
         protected override string Trouble => "Some of it may still be there. You can try again.";
-        protected override void Begin() => Say("Uninstalling.");
+        protected override Task Begin() => Say("Uninstalling.");
         protected override void Do(bool everything) => Work.Remove(Folder, everything, Shortcuts);
 
-        protected override void Ended(bool everything)
+        protected override Task Ended(bool everything)
         {
             Go.Visible = false;
             AcceptButton = Leave_;
-            Say(Work.Name + " has been removed.", everything ? "Your collection and settings were deleted too." : Directory.Exists(Path.Combine(Folder, "User")) ? "Your collection and settings are still in this folder:\r\n" + Path.Combine(Folder, "User") : "There were no saved marks or settings.");
+            return Say(Work.Name + " has been removed.", everything ? "Your collection and settings were deleted too." : Directory.Exists(Path.Combine(Folder, "User")) ? "Your collection and settings are still in this folder:\r\n" + Path.Combine(Folder, "User") : "There were no saved marks or settings.");
         }
     }
 }

@@ -32,6 +32,7 @@ internal sealed class MainForm : AppearanceForm
     private readonly Panel choices = new() { AccessibleName = "", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
     private TableLayoutPanel left = null!;
     private CancellationTokenSource opening = new();
+    private string searched = "";
     private bool filling, checking, checkingUpdates, updateFailed;
     private Version? offered;
     private StagedUpdate? waiting;
@@ -97,6 +98,8 @@ internal sealed class MainForm : AppearanceForm
         Forms.CheckedChanged += (_, _) => { if (!filling) Refill(); };
         List.SelectedIndexChanged += (_, _) => { if (!filling && List.SelectedItem is Row row) Show(row.Entry); };
         List.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter && List.SelectedItem != null) { e.SuppressKeyPress = true; ReadAbout(); } };
+        // After opening a page the list does not hold, going back to the list goes to its nearest neighbour, not to the top.
+        List.Enter += (_, _) => { if (List.SelectedIndex < 0 && List.Items.Count > 0) List.SelectedIndex = Math.Max(0, Nearest([.. List.Items.Cast<Row>().Select(row => row.Entry)])); };
         List.DoubleClick += (_, _) => { if (List.SelectedItem != null) _ = PlayCry(asked: true); };
         Links.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Follow(); } };
         Links.DoubleClick += (_, _) => Follow();
@@ -215,13 +218,27 @@ internal sealed class MainForm : AppearanceForm
         List.BeginUpdate();
         List.Items.Clear();
         List.Items.AddRange([.. found.Select(entry => new Row(this, entry))]);
-        int at = Search.Text.Trim() == "" ? Array.FindIndex(found, entry => entry.Id == Current?.Id) : 0;
+        // After typing something new, the best match comes first.
+        int at = Search.Text.Trim() == "" || Search.Text == searched ? Nearest(found) : 0;
+        searched = Search.Text;
         if (found.Length > 0) List.SelectedIndex = Math.Max(0, at);
         List.EndUpdate();
         filling = false;
         if (found.Length > 0) Show(((Row)List.SelectedItem!).Entry);
         string count = found.Length == 0 ? "Nothing fits. Change the search or the choices, or press Ctrl+N to show everything again." : found.Length == 1 ? $"1 found: {found[0].Name}." : $"{found.Length:N0} found.";
         if (quiet) Line.Text = app.Collection.Damaged ? "Your collection file could not be read, so it was left as it is. Marks cannot be saved." : count; else Say(count);
+    }
+
+    /// <summary>Where the current Pokémon is, or else another form of it.</summary>
+    private int Nearest(IReadOnlyList<Entry> rows)
+    {
+        int other = -1;
+        for (int i = 0; i < rows.Count; i++)
+        {
+            if (rows[i].Id == Current?.Id) return i;
+            if (other < 0 && rows[i].SpeciesId == Current?.SpeciesId) other = i;
+        }
+        return other;
     }
 
     internal void ClearChoices()
@@ -318,7 +335,8 @@ internal sealed class MainForm : AppearanceForm
         }
         catch (OperationCanceledException) { }
         catch (Exception error) when (error is HttpRequestException) { if (asked && !c.IsCancellationRequested) Say("The cry could not be downloaded. Check the internet connection."); }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException) { if (asked) Say("The cry could not be played."); }
+        // Windows without its media parts fails in ways of its own.
+        catch (Exception) { if (asked) Say("The cry could not be played."); }
     }
 
     private void ReadAbout() { About.Select(0, 0); About.Focus(); }
@@ -405,14 +423,14 @@ internal sealed class MainForm : AppearanceForm
     }
 
     /// <summary>What happens once the window is there: how an update went, then the checks that are due.</summary>
-    internal void Start(UpdateResult? updated)
+    internal void Start(UpdateResult? updated) => Shown += (_, _) => Welcome(updated);
+
+    internal void Welcome(UpdateResult? updated)
     {
-        Shown += (_, _) =>
-        {
-            TellUpdateResult(updated);
-            hourly.Start();
-            Hourly(DateTime.UtcNow);
-        };
+        if (app.Collection.Damaged) Tell("Your collection could not be read", $"Your marks are not lost, but the file that holds them could not be read, so nothing is marked and new marks cannot be saved. The file was left as it is:\r\n{Path.Combine(app.UserFolder, "Collection.json")}\r\n\r\nIf you have a copy of it, close the app and put the copy in its place. If you move the file away, you start with an empty collection.");
+        TellUpdateResult(updated);
+        hourly.Start();
+        Hourly(DateTime.UtcNow);
     }
 
     /// <summary>Looks for new versions once a day and for new Pokémon once a week, also when the app stays open for long.</summary>

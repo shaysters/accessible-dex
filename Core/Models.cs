@@ -6,8 +6,8 @@ namespace AccessibleDex;
 internal static class AppInfo
 {
     internal const string Name = "Accessible Dex";
-    /// <summary>Where new versions are published on GitHub, as "owner/name". Empty until then, and nothing is asked while it is.</summary>
-    internal const string Repository = "";
+    /// <summary>Where new versions are published on GitHub, as "owner/name".</summary>
+    internal const string Repository = "shaysters/accessible-dex";
     internal static string Version { get; } = typeof(AppInfo).Assembly.GetName().Version!.ToString(3);
 }
 

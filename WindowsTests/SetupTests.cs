@@ -90,6 +90,34 @@ public class SetupTests : IDisposable
     }
 
     [Fact]
+    public void ARemovalThatFailedCanBeTriedAgain()
+    {
+        Install(App("1"));
+        Put("User/Collection.json");
+        using (new FileStream(Path.Combine(Folder, "Licences", "one.txt"), FileMode.Open, FileAccess.Read, FileShare.Read)) Assert.ThrowsAny<IOException>(() => Work.Remove(Folder, true, temp.Path));
+        Assert.Contains("Uninstall.exe=1 User/Collection.json=mine files.txt=list", Files());
+        Work.Remove(Folder, true, temp.Path);
+        Assert.False(Directory.Exists(Folder));
+    }
+
+    [Fact]
+    public void IconsWorkInFoldersWithAnyLetters() => Sta.Run((Desk _) =>
+    {
+        foreach (string name in new[] { "ピカチュウ の フォルダ", "Пикачу", "Zoë & Søn" })
+        {
+            string folder = Path.Combine(temp.Path, name), icon = Path.Combine(folder, "icons", "Accessible Dex.lnk");
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "AccessibleDex.exe"), "");
+            Work.Shortcut(icon, folder);
+            var link = (Work.IShellLinkW)new Work.ShellLink();
+            ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Load(icon, 0);
+            var target = new System.Text.StringBuilder(500);
+            link.GetPath(target, 500, 0, 0);
+            Assert.EndsWith(Path.Combine(name, "AccessibleDex.exe"), target.ToString());
+        }
+    });
+
+    [Fact]
     public void ADamagedListCannotReachOtherFiles()
     {
         Install(App("1"));

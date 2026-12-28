@@ -52,6 +52,8 @@ internal static class WindowsAppearance
 
     internal static void ApplyCustom(Control control, bool dark)
     {
+        // The colours of the types stay the same.
+        if (control is TypeBadge) return;
         var background = control is TextBoxBase or ComboBox or ListView ? DarkField : DarkSurface;
         control.BackColor = dark ? background : Color.Empty;
         control.ForeColor = dark ? DarkText : Color.Empty;

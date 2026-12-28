@@ -5,3 +5,4 @@ Copied from StreamSift, which took it from commit `58aaf32bc3bb3e4488395b2368636
 - `UpdatePolicy.AllowAnyPath`: a signed package may hold any file outside the protected folders.
 - `GitHubUpdates.Progress`: reports how much of the package has arrived.
 - Built for .NET 10 only.
+- `ProcessGuard`: an app that closes at the moment it is looked at counts as closed.
