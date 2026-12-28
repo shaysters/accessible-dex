@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DexForAll</RootNamespace>
+    <AssemblyName>DexForAll.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <EmbeddedResource Include="dex.json" LogicalName="dex.json" Condition="Exists('dex.json')" />
+    <EmbeddedResource Include="Descriptions/*.txt" LogicalName="Descriptions.%(Filename)" />
+    <InternalsVisibleTo Include="Tests" />
+    <InternalsVisibleTo Include="WindowsTests" />
+    <InternalsVisibleTo Include="DexForAll" />
+    <InternalsVisibleTo Include="DexBuilder" />
+  </ItemGroup>
+</Project>

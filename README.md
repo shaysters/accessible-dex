@@ -1,0 +1,48 @@
+# Dex for All
+
+A Pokédex for blind and sighted people alike. "Dex for All" is a working title.
+
+It lists every Pokémon from Generation 1 to Generation 9, with their Mega, regional and other forms. Each one has a picture, a description of what it looks like, its cry, its types, what it is weak to and strong against, height, weight, abilities, stats, Pokédex entries, evolutions and forms. You can mark which ones you have seen, caught or like best.
+
+**Picture descriptions:** Generation 1 is done, numbers 1 to 151. The others say "This picture has not been described yet."
+
+## Starting
+
+Open `DexForAll.exe`. It needs Windows 10 or 11 and nothing else. The first time you open a Pokémon it needs the internet for the picture, cry and Pokédex entries, which are then kept. Tools, Download everything, gets them all at once, about 220 megabytes.
+
+## Using it
+
+The list shows every Pokémon. Use the arrow keys, or type the start of a name. The page beside the list follows along. Press Enter to read it. Before the list are the choices: search, generation, type, second type, group, colour, body shape, your collection and the order. They work together.
+
+| Key | What it does |
+| --- | --- |
+| Ctrl+F | Search by name or number |
+| Ctrl+L | The list |
+| Ctrl+B | About this Pokémon |
+| Ctrl+O | Evolutions and forms, Enter opens one |
+| Ctrl+P | Play the cry |
+| Ctrl+R | Surprise me, picked from what is in the list |
+| Ctrl+E | Seen |
+| Ctrl+G | Caught, which also means seen |
+| Ctrl+D | Favourite |
+| Ctrl+T | How many you have seen and caught |
+| Ctrl+N | Show everything again |
+| Alt+Left | Back to the last one |
+| Ctrl+Comma | Settings: colours, text size, cries |
+| Ctrl+H | Help |
+
+Cries play only when you ask, unless you turn on "Play the cry when I stop on a Pokémon" in the settings.
+
+## New Pokémon
+
+Tools, Look for new Pokémon, fetches the newest facts from PokéAPI. New ones show after you open the app again.
+
+## Your files
+
+Your marks and settings are in the `User` folder next to the app. Downloads are in `Cache`, which can be deleted at any time.
+
+## Credits
+
+A free app made by fans. It is not made, approved or supported by Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon, their names, pictures, cries and Pokédex entries belong to them.
+
+Facts from [PokéAPI](https://pokeapi.co), BSD 3-Clause licence. Cries are read with [NVorbis](https://github.com/NVorbis/NVorbis), MIT licence. The licences are in the `Licences` folder.
