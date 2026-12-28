@@ -11,5 +11,6 @@
     <ProjectReference Include="../Windows/DexForAll.csproj" />
     <Using Include="Xunit" />
     <Compile Include="../Tests/Helpers.cs" />
+    <Compile Include="../Installer/Work.cs" />
   </ItemGroup>
 </Project>

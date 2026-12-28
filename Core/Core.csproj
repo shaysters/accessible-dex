@@ -3,14 +3,20 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>DexForAll</RootNamespace>
     <AssemblyName>DexForAll.Core</AssemblyName>
+    <!-- Only for trying a pretend update on this computer, see scripts/try-update.ps1. -->
+    <UpdateKey Condition="'$(UpdateKey)' == ''">UpdatePublicKey.xml</UpdateKey>
+    <DefineConstants Condition="'$(UpdateTest)' == 'true'">$(DefineConstants);UPDATE_TEST</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="NVorbis" Version="0.10.5" />
+    <ProjectReference Include="../Vendor/Onj.SignedUpdater/Onj.SignedUpdater.csproj" />
+    <EmbeddedResource Include="$(UpdateKey)" LogicalName="DexForAll.UpdatePublicKey.xml" />
     <EmbeddedResource Include="dex.json" LogicalName="dex.json" Condition="Exists('dex.json')" />
     <EmbeddedResource Include="Descriptions/*.txt" LogicalName="Descriptions.%(Filename)" />
     <InternalsVisibleTo Include="Tests" />
     <InternalsVisibleTo Include="WindowsTests" />
     <InternalsVisibleTo Include="DexForAll" />
     <InternalsVisibleTo Include="DexBuilder" />
+    <InternalsVisibleTo Include="Release" />
   </ItemGroup>
 </Project>

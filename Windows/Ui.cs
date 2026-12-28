@@ -81,4 +81,19 @@ internal class ChoiceDialog : AppearanceForm
     {
         Controls.Add(Ui.Stack(body, body, Ui.Row(Ok, Cancel)));
     }
+
+    /// <summary>Large text needs a larger window, as far as the screen allows.</summary>
+    protected override void OnLoad(EventArgs e)
+    {
+        if (Controls.Count > 0 && Controls[0].Controls.Count > 0 && Controls[0].Controls[0] is FlowLayoutPanel body)
+        {
+            // The layout gives a drop-down list the height it had with the usual text, so the space below makes up for it.
+            foreach (var list in body.Controls.OfType<ComboBox>()) list.Margin = new(3, 3, 3, 3 + Math.Max(0, list.Font.Height + 10 - 23));
+            var needed = new Size(body.Controls.Cast<Control>().Max(control => control.PreferredSize.Width), body.Controls.Cast<Control>().Sum(control => Math.Max(control.Height, control.PreferredSize.Height) + control.Margin.Vertical));
+            var room = Screen.FromControl(this).WorkingArea;
+            int width = Math.Max(ClientSize.Width, needed.Width + 80), height = Math.Max(ClientSize.Height, needed.Height + Ok.Height + 70);
+            Size = new(Math.Min(SizeFromClientSize(new(width, 0)).Width, room.Width), Math.Min(SizeFromClientSize(new(0, height)).Height, room.Height));
+        }
+        base.OnLoad(e);
+    }
 }

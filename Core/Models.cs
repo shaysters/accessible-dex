@@ -6,6 +6,8 @@ namespace DexForAll;
 internal static class AppInfo
 {
     internal const string Name = "Dex for All";
+    /// <summary>Where new versions are published on GitHub, as "owner/name". Empty until then, and nothing is asked while it is.</summary>
+    internal const string Repository = "";
     internal static string Version { get; } = typeof(AppInfo).Assembly.GetName().Version!.ToString(3);
 }
 

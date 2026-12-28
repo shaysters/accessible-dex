@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs on the .NET that every Windows 10 and 11 has. With a Payload it is the setup, without one the uninstaller. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>DexForAll.Installer</RootNamespace>
+    <AssemblyName Condition="'$(Payload)' == ''">Uninstall</AssemblyName>
+    <AssemblyName Condition="'$(Payload)' != ''">DexForAll-Setup</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>Dex for All</AssemblyTitle>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <EmbeddedResource Include="$(Payload)" LogicalName="app.zip" Condition="'$(Payload)' != ''" />
+  </ItemGroup>
+</Project>

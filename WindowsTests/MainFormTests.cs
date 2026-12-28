@@ -9,6 +9,7 @@ internal sealed class Desk : IDisposable
     private readonly TempFolder folder = new();
     internal readonly FakeWeb Web = new();
     internal readonly SilentPlayer Player = new();
+    internal readonly FakeUpdates Updates = new();
     internal readonly List<string> Said = [];
     internal readonly Collection Collection;
     internal readonly MainForm Form;
@@ -17,8 +18,8 @@ internal sealed class Desk : IDisposable
     {
         before?.Invoke(folder.Path);
         Collection = new(folder.Path);
-        Form = new(new(Known.Dex, new() { [25] = new("A small yellow mouse.", "Longer words.") }, Collection, new(folder.Path, "Settings.json", settings ?? new()), new(System.IO.Path.Combine(folder.Path, "Cache"), Known.Dex, Web), Player, new Random(1), folder.Path))
-        { Speak = Said.Add, Ask = _ => throw new InvalidOperationException(), Tell = (_, _) => throw new InvalidOperationException(), AskSettings = _ => throw new InvalidOperationException() };
+        Form = new(new(Known.Dex, new() { [25] = new("A small yellow mouse.", "Longer words.") }, Collection, new(folder.Path, "Settings.json", settings ?? new()), new(System.IO.Path.Combine(folder.Path, "Cache"), Known.Dex, Web), Player, new Random(1), folder.Path, Updates))
+        { Speak = Said.Add, Ask = _ => throw new InvalidOperationException(), Tell = (_, _) => throw new InvalidOperationException(), AskSettings = _ => throw new InvalidOperationException(), OfferUpdate = _ => throw new InvalidOperationException("Unexpected window") };
     }
 
     internal string[] Rows => [.. Form.List.Items.Cast<object>().Select(row => row.ToString()!)];
@@ -174,7 +175,7 @@ public sealed class MainFormTests
         Assert.Contains("could not be downloaded", Form.Line.Text);
         await Form.PlayCry(asked: true);
         Assert.StartsWith("The cry could not be downloaded.", desk.Said[^1]);
-        await Form.LookForNew();
+        await Form.LookForNew(asked: true);
         Assert.StartsWith("It was not possible to look for new Pokémon.", desk.Said[^1]);
     });
 
@@ -242,8 +243,10 @@ public sealed class MainFormTests
         Form.ChangeSettings();
         Assert.Equal("Saved.", desk.Said[^1]);
         Assert.Equal(17, Form.Font.Size);
-        using var dialog = new SettingsDialog(new(AppearanceMode.Dark, TextSize.Large, true, true, 30));
-        Assert.Equal(new Settings(AppearanceMode.Dark, TextSize.Large, true, true, 30), dialog.Result);
+        using var dialog = new SettingsDialog(new(AppearanceMode.Dark, TextSize.Large, true, true, 30, true, true, false));
+        Assert.Equal(new Settings(AppearanceMode.Dark, TextSize.Large, true, true, 30, true, true, false), dialog.Result);
+        dialog.CheckUpdates.Checked = false;
+        Assert.False(dialog.InstallUpdates.Enabled || dialog.Result.InstallUpdates);
     });
 
     [Fact]

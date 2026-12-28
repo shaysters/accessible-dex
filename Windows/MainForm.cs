@@ -1,10 +1,13 @@
+using System.ComponentModel;
+using System.Runtime.InteropServices;
 using System.Windows.Forms.Automation;
+using Onj.SignedUpdater;
 using Timer = System.Windows.Forms.Timer;
 
 namespace DexForAll;
 
 /// <summary>What the main window works with. Tests pass stand-ins.</summary>
-internal sealed record AppServices(Dex Dex, Dictionary<int, Description> Descriptions, Collection Collection, JsonStore<Settings> Settings, Media Media, ICryPlayer Player, Random Random, string UserFolder);
+internal sealed record AppServices(Dex Dex, Dictionary<int, Description> Descriptions, Collection Collection, JsonStore<Settings> Settings, Media Media, ICryPlayer Player, Random Random, string UserFolder, IUpdates Updates);
 
 /// <summary>A choice in one of the filter boxes.</summary>
 internal sealed record Choice(string Text, object? Value) { public override string ToString() => Text; }
@@ -21,7 +24,7 @@ internal sealed class MainForm : AppearanceForm
     private const int Pause = 350;
     private readonly AppServices app;
     private readonly CancellationTokenSource closing = new();
-    private readonly Timer typing = new() { Interval = Pause }, resting = new() { Interval = Pause };
+    private readonly Timer typing = new() { Interval = Pause }, resting = new() { Interval = Pause }, hourly = new() { Interval = 3_600_000 };
     private readonly Stack<int> visited = new();
     private readonly FlowLayoutPanel badges = new() { AccessibleName = "", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Dock = DockStyle.Fill };
     private readonly Label title = new() { AutoSize = true, UseMnemonic = false, Dock = DockStyle.Fill };
@@ -29,7 +32,11 @@ internal sealed class MainForm : AppearanceForm
     private readonly Panel choices = new() { AccessibleName = "", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
     private TableLayoutPanel left = null!;
     private CancellationTokenSource opening = new();
-    private bool filling, checking;
+    private bool filling, checking, checkingUpdates, updateFailed;
+    private Version? offered;
+    private StagedUpdate? waiting;
+    private DateTime lastCheck;
+    private DateOnly lastLook;
 
     internal readonly TextBox Search = new() { AccessibleName = "Search by name or number", Dock = DockStyle.Fill };
     internal readonly ComboBox Generations = Combo("Generation"), Types = Combo("Type"), SecondTypes = Combo("Second type"), Groups = Combo("Group"), Colors = Combo("Colour"), Shapes = Combo("Body shape"), MarksBox = Combo("My collection"), Sort = Combo("Order");
@@ -44,6 +51,10 @@ internal sealed class MainForm : AppearanceForm
     internal Func<string, bool> Ask;
     internal Action<string, string> Tell;
     internal Func<Settings, Settings?> AskSettings;
+    /// <summary>Shows a new version. Gives it back once it is downloaded and wanted.</summary>
+    internal Func<UpdateOffer, StagedUpdate?> OfferUpdate;
+    /// <summary>False while another window of the app is open, which must not be interrupted.</summary>
+    internal Func<bool> CanOffer;
 
     internal Entry? Current { get; private set; }
 
@@ -58,7 +69,11 @@ internal sealed class MainForm : AppearanceForm
         Speak = text => { if (Visible) Line.AccessibilityObject.RaiseAutomationNotification(AutomationNotificationKind.ActionCompleted, AutomationNotificationProcessing.MostRecent, text); };
         Ask = text => MessageBox.Show(this, text, AppInfo.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         Tell = (heading, text) => { using var dialog = new TextDialog(heading, text); dialog.ClientSize = new(620, 460); dialog.Font = Font; dialog.ShowDialog(this); };
-        AskSettings = now => { using var dialog = new SettingsDialog(now); return dialog.ShowDialog(this) == DialogResult.OK ? dialog.Result : null; };
+        AskSettings = now => { using var dialog = new SettingsDialog(now) { Font = Font }; return dialog.ShowDialog(this) == DialogResult.OK ? dialog.Result : null; };
+
+        OfferUpdate = offer => { using var dialog = new UpdateDialog(offer, app.Updates) { Font = Font }; return dialog.ShowDialog(this) == DialogResult.OK ? dialog.Staged : null; };
+        CanOffer = () => Visible && CanFocus && WindowState != FormWindowState.Minimized;
+        lastLook = app.Dex.Data.Built;
 
         var data = app.Dex.Data;
         Fill(Generations, "Any", data.Generations.Select(one => new Choice(one.Region == "" ? one.Name : $"{one.Name}, {one.Region}", one.Id)));
@@ -85,6 +100,7 @@ internal sealed class MainForm : AppearanceForm
         List.DoubleClick += (_, _) => { if (List.SelectedItem != null) _ = PlayCry(asked: true); };
         Links.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Follow(); } };
         Links.DoubleClick += (_, _) => Follow();
+        hourly.Tick += (_, _) => Hourly(DateTime.UtcNow);
         resting.Tick += (_, _) => { resting.Stop(); _ = LoadPage(); };
         foreach (var (box, mark) in Marked) box.Click += (_, _) => SetMark(mark, box.Checked);
         app.Player.Failed += () => Say("The cry could not be played.");
@@ -118,10 +134,11 @@ internal sealed class MainForm : AppearanceForm
                 MenuCommand.Create("My &collection totals", () => Say(Totals()), Keys.Control | Keys.T)),
             Menu("&Tools",
                 MenuCommand.Create("&Download everything...", DownloadAll),
-                MenuCommand.Create("&Look for new Pokémon", () => _ = LookForNew()),
+                MenuCommand.Create("&Look for new Pokémon", () => _ = LookForNew(asked: true)),
                 MenuCommand.Create("&Settings...", ChangeSettings, Keys.Control | Keys.Oemcomma, "Ctrl+Comma")),
             Menu("&Help",
                 MenuCommand.Create("&How to use this app", () => Tell("How to use this app", HelpText), Keys.Control | Keys.H),
+                MenuCommand.Create("&Check for updates...", () => _ = CheckForUpdates(Asked.ByUser)),
                 MenuCommand.Create("&About and credits", () => Tell("About and credits", CreditText)))]);
         MainMenuStrip = menu;
     }
@@ -385,21 +402,117 @@ internal sealed class MainForm : AppearanceForm
         dialog.ShowDialog(this);
     }
 
-    internal async Task LookForNew()
+    /// <summary>What happens once the window is there: how an update went, then the checks that are due.</summary>
+    internal void Start(UpdateResult? updated)
+    {
+        Shown += (_, _) =>
+        {
+            TellUpdateResult(updated);
+            hourly.Start();
+            Hourly(DateTime.UtcNow);
+        };
+    }
+
+    /// <summary>Looks for new versions once a day and for new Pokémon once a week, also when the app stays open for long.</summary>
+    internal void Hourly(DateTime now)
+    {
+        if (now - lastCheck >= TimeSpan.FromDays(1)) { var asked = lastCheck == default ? Asked.AtStart : Asked.Daily; lastCheck = now; _ = CheckForUpdates(asked); }
+        if (app.Settings.Value.FindNewPokemon && DateOnly.FromDateTime(now).DayNumber - lastLook.DayNumber >= 7) _ = LookForNew(asked: false);
+    }
+
+    internal enum Asked { ByUser, AtStart, Daily }
+
+    internal async Task CheckForUpdates(Asked asked)
+    {
+        bool byUser = asked == Asked.ByUser;
+        if (!byUser && !app.Settings.Value.CheckUpdates) return;
+        if (!app.Updates.Available) { if (byUser) Say($"Updates will work once {AppInfo.Name} has been published."); return; }
+        if (checkingUpdates) { if (byUser) Say("Already checking for updates."); return; }
+        if (waiting != null) { if (byUser) Say(WaitingText); return; }
+        checkingUpdates = true;
+        try
+        {
+            if (byUser) Say("Checking for updates.");
+            var offer = await app.Updates.Check(closing.Token);
+            if (IsDisposed) return;
+            if (offer == null) { if (byUser) Say($"You have the newest version, {AppInfo.Version}."); return; }
+            if (!byUser && app.Settings.Value.InstallUpdates && !updateFailed)
+            {
+                var staged = await app.Updates.Download(offer, null, closing.Token);
+                // It may have been turned off since.
+                if (IsDisposed || !app.Settings.Value.InstallUpdates) return;
+                waiting = staged;
+                Say(WaitingText);
+                return;
+            }
+            if (!byUser && offered == offer.Version) return;
+            offered = offer.Version;
+            if (asked != Asked.Daily && CanOffer()) { if (OfferUpdate(offer) is { } staged) Install(staged, Reopen.Normal); }
+            else Say($"Version {offer.Version.ToString(3)} is available. To get it, choose Check for updates in the Help menu.");
+        }
+        catch (Exception error)
+        {
+            if (IsDisposed) return;
+            // Tried again at the next hour.
+            if (byUser) Say(AppUpdate.Explain(error)); else lastCheck = lastCheck.AddDays(-1);
+        }
+        finally { checkingUpdates = false; }
+    }
+
+    private string WaitingText => $"Version {waiting!.Version.ToString(3)} is ready. It will be installed after you close the window.";
+
+    private void Install(StagedUpdate staged, Reopen reopen)
+    {
+        waiting = null;
+        try { app.Updates.Start(staged, reopen); }
+        catch (Exception error) when (error is Win32Exception or IOException or InvalidOperationException or UnauthorizedAccessException) { updateFailed = true; Say(AppUpdate.Explain(error)); return; }
+        if (reopen != Reopen.No) Close();
+    }
+
+    internal void TellUpdateResult(UpdateResult? result)
+    {
+        if (result == null) return;
+        if (result.Problem == null) { Say($"{AppInfo.Name} has been updated to version {result.Version}."); return; }
+        // Trying again by itself could go wrong at every start.
+        updateFailed = true;
+        Tell("The update did not work", $"Version {result.Version} could not be installed. {result.Problem} You still have version {AppInfo.Version}, and nothing was lost. To try again, choose Check for updates in the Help menu.");
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        base.OnFormClosed(e);
+        if (waiting != null && e.CloseReason is not (CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing)) Install(waiting, Reopen.No);
+    }
+
+    /// <summary>Comes to the front when the app is opened a second time.</summary>
+    /// <returns>The window in front, which may be a dialog.</returns>
+    internal nint BringUp()
+    {
+        if (WindowState == FormWindowState.Minimized) ShowWindow(Handle, 9);
+        Activate();
+        return GetLastActivePopup(Handle);
+    }
+
+    [DllImport("user32.dll")] private static extern bool ShowWindow(nint window, int how);
+    [DllImport("user32.dll")] private static extern nint GetLastActivePopup(nint window);
+
+    /// <param name="asked">False when the app looks by itself. It then only speaks when there is something new.</param>
+    internal async Task LookForNew(bool asked)
     {
         if (checking) return;
         checking = true;
-        Say("Looking for new Pokémon...");
+        if (asked) Say("Looking for new Pokémon...");
         try
         {
             var next = await Task.Run(() => DexUpdate.Fetch(app.Media, DateOnly.FromDateTime(DateTime.UtcNow), closing.Token));
             var added = DexUpdate.Compare(app.Dex.Data, next);
-            if (added == null) { Say("The new data is not complete right now, so the app keeps what it has. Try again another day."); return; }
+            lastLook = DateOnly.FromDateTime(DateTime.UtcNow);
+            if (added == null) { if (asked) Say("The new data is not complete right now, so the app keeps what it has. Try again another day."); return; }
             DexUpdate.Save(app.UserFolder, next);
-            Say(added.Length == 0 ? "There are no new Pokémon. You have them all." : $"{added.Length:N0} new: {string.Join(", ", added.Take(10))}{(added.Length > 10 ? " and more" : "")}. Close the app and open it again to see them.");
+            if (asked || added.Length > 0) Say(added.Length == 0 ? "There are no new Pokémon. You have them all." : $"{added.Length:N0} new: {string.Join(", ", added.Take(10))}{(added.Length > 10 ? " and more" : "")}. Close the app and open it again to see them.");
         }
         catch (OperationCanceledException) { }
-        catch (Exception error) when (error is HttpRequestException or InvalidDataException or IOException or UnauthorizedAccessException) { Say("It was not possible to look for new Pokémon. Check the internet connection and try again later."); }
+        catch (Exception error) when (error is HttpRequestException or InvalidDataException or IOException or UnauthorizedAccessException) { if (asked) Say("It was not possible to look for new Pokémon. Check the internet connection and try again later."); }
         finally { checking = false; }
     }
 
@@ -410,6 +523,7 @@ internal sealed class MainForm : AppearanceForm
         try { app.Settings.Save(next); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException) { Say("The settings could not be saved. " + error.Message); return; }
         if (next.Text != before.Text) Dress();
+        if (!next.InstallUpdates) waiting = null;
         Say(next.Appearance != before.Appearance ? "Saved. The new colours show when you open the app again." : "Saved.");
     }
 
@@ -425,7 +539,7 @@ internal sealed class MainForm : AppearanceForm
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) { typing.Dispose(); resting.Dispose(); SetPicture(null); opening.Dispose(); closing.Dispose(); }
+        if (disposing) { typing.Dispose(); resting.Dispose(); hourly.Dispose(); SetPicture(null); opening.Dispose(); closing.Dispose(); }
         base.Dispose(disposing);
     }
 
@@ -453,6 +567,8 @@ internal sealed class MainForm : AppearanceForm
         Ctrl+H: this help
 
         Pictures, cries and Pokédex entries are downloaded when you first open a Pokémon and then kept. Tools, Download everything gets them all at once.
+
+        Once a day the app checks for a new version of itself, and once a week for new Pokémon. You can turn both off in the settings, or have new versions installed without being asked. Check for updates in the Help menu looks right away.
         """;
 
     internal static readonly string CreditText = $"""
@@ -467,5 +583,7 @@ internal sealed class MainForm : AppearanceForm
         The picture descriptions were written for this app.
 
         Cries are read with NVorbis by Andrew Ward, MIT licence.
+
+        Updates use the Onj Signed Updater by Andre Louis, MIT licence.
         """;
 }
