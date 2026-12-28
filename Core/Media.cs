@@ -78,12 +78,14 @@ internal sealed class Media
         progress?.Report(new(0, all, 0));
         try { await AllEntries(c).ConfigureAwait(false); }
         catch (Exception error) when (error is HttpRequestException or InvalidDataException) { failed++; }
-        progress?.Report(new(++done, all, failed));
+        done++;
+        progress?.Report(new(done, all, failed));
         await Parallel.ForEachAsync(entries, new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = c }, async (entry, c) =>
         {
             try { await Picture(entry.Id, c).ConfigureAwait(false); await Cry(entry.Id, false, c).ConfigureAwait(false); }
             catch (HttpRequestException) { Interlocked.Increment(ref failed); }
-            progress?.Report(new(Interlocked.Increment(ref done), all, Volatile.Read(ref failed)));
+            int now = Interlocked.Increment(ref done);
+            progress?.Report(new(now, all, Volatile.Read(ref failed)));
         }).ConfigureAwait(false);
         return new(done, all, failed);
     }

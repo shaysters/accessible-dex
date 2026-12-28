@@ -1,23 +1,23 @@
-#31 A big, heavy blue creature standing upright on two thick legs, with a cream belly and chest and its mouth wide open.
-Its body is solid and rounded, with plates like armour over its shoulders and hips. The chest, belly and lower jaw are cream. It has one short horn on its forehead, narrowed brown eyes and large round ears that are brown inside. Small spines run down its back, and a thick tail lies on the ground behind it. Its hands and feet have short white claws.
+#31 A big, heavy blue creature standing upright on two thick legs, with a cream belly and its mouth wide open.
+Its body is solid and rounded, with plates like armour over its shoulders and hips. Two rounded plates on its chest, its belly and its lower jaw are cream. It has a short horn on its forehead and a smaller one behind it. Its brown eye is narrowed, and the ear we can see is large and brown inside. Small spines run down its back, and a thick tail lies on the ground behind it. Its hands and feet have short white claws.
 
 #32 A small purple animal like a rabbit, lying low with huge spiny ears and a horn on its forehead.
-Its ears are bigger than its head, green inside, with jagged points around the edges. The horn is short and sharp and points forward. It has a red eye, a cross look and two large front teeth showing at its lips. More purple spines stand up along its back, and darker spots mark its side. It rests on its belly with its front paws, tipped in white claws, stretched out.
+Its ears are bigger than its head, green inside, with jagged points around the edges. The horn is short and sharp and points forward. It has a red eye, a cross look and one large front tooth showing at its lips. More purple spines stand up along its back, and darker spots mark its side. It rests on its belly with its front paws, tipped in white claws, stretched out.
 
 #33 A purple four-legged animal with a pointed horn, its head lowered as if about to charge.
-It has large spiny ears, green inside, and a row of long spines down its neck and back. The horn grows from its forehead and points forward. Its eyes are narrowed and a fang sticks up from its lower jaw. Dark purple patches cover its back and legs. It braces its front feet wide apart, with white claws digging in.
+It has large spiny ears, green inside, and a row of long spines down its neck and back. The horn grows from its forehead and points forward. Its eyes are narrowed and a fang points down from its upper jaw. Dark purple patches cover its back and legs. It braces its front feet wide apart, with white claws digging in.
 
 #34 A powerful purple creature standing on two legs, with a long horn, a grey belly and a thick ringed tail.
 It leans forward with its heavy arms spread and its mouth open in a snarl full of teeth. The horn on its forehead is long and points forward. Its ears are large and green inside, with spiny edges, and more spines grow down its back. Its chest and belly are covered in pale grey plates. Each foot has one huge white claw, and its tail curves up behind it, marked with rings.
 
 #35 A round pink creature with a curl on its forehead, brown-tipped ears and a happy, open-mouthed smile.
-It looks soft and star shaped, with short arms and legs and two small white claws on each hand. One arm is raised as if waving. Its eyes are small ovals, with a darker pink patch on each cheek, and one tiny fang shows in its mouth. The ears are large and pointed with dark brown tips. A thick tail curls up behind it, and small pointed wings can hardly be seen on its back.
+It looks soft and star shaped, with short arms and legs and two small white claws on each hand. Both arms are raised, as if waving. Its eyes are small ovals, with a darker pink patch on each cheek, and one tiny fang shows in its mouth. The ears are large and pointed with dark brown tips. A thick curled tail shows behind it.
 
 #36 A tall, pale pink creature with a curl on its forehead and pink fairy wings, waving with both hands.
 It looks like Clefairy grown taller and slimmer. It smiles gently, with small oval eyes. Its long pointed ears stick out to the sides and have dark brown tips. The wings on its back are darker pink, each made of three long points. It stands on short legs with small white claws, and a large curled tail shows behind it.
 
 #37 A small reddish-brown fox with six curled orange tails and a curly tuft of hair on its head.
-It stands on four short legs with darker paws and looks up to the side with its mouth a little open. Its eyes are large and brown, its nose is black, and its pointed ears are dark inside. The chest and belly are cream. The hair on its head is bright orange, rolled into soft curls. Its tails are the same orange, each rolled up at the tip, and together they are nearly as big as its body.
+It stands on four short legs with darker paws and looks up to the side with its mouth a little open. Its eye is large and brown, its nose is black, and its pointed ears are dark inside. The chest and belly are cream. The hair on its head is bright orange, rolled into soft curls. Its tails are the same orange, each rolled up at the tip, and together they are nearly as big as its body.
 
 #38 An elegant pale gold fox, sitting with nine long tails fanned out around it.
 Its fur is creamy yellow all over, thick and fluffy around the neck. It turns its head to look back over its tails, with slim red eyes and a calm, proud face. A long crest of fur flows back from the top of its head. The tails are thick and sweep up in a fan behind it and along the ground in front, and the tips that can be seen are orange.
@@ -38,13 +38,13 @@ The mouth is open so wide that it runs from the top of its body to the bottom, b
 Its body looks like a radish or a bulb and has no arms, only two stubby oval feet. Its face is tiny, with small red eyes and a cheerful open mouth. The leaves are long and pointed, bright green and paler towards the tips. They spread up and to the side and are larger than the rest of it.
 
 #44 A dark blue creature with a wilting red-brown flower on its head and drool running from its mouth.
-Its eyes are closed, and its thick purple lips hang open in a sleepy way while clear drool drips down. The flower bud on top is made of round, dark red-brown petals with white spots, packed tightly together. Four long orange leaves droop out from under it, curling at the ends. It has short arms and two flat feet.
+Its eyes are closed, and its thick purple lips hang open in a sleepy way while clear drool drips down. The flower bud on top is made of round, dark red-brown petals with white spots, packed tightly together. Four long orange leaves spread out from under it, three drooping and one sweeping up. It has short arms and two flat feet.
 
 #45 A small dark blue creature hidden under an enormous red flower that it wears like a hat.
 The flower has five broad, thick petals, pinkish red with white spots, and is far wider than the creature itself. In its middle is a raised orange ring with a dark hole. Under the petals, its round body has two tiny red eyes and a small, friendly smile. It holds its short arms out, and its feet are flat and oval.
 
 #46 An orange insect like a small crab, with two spotted mushrooms growing out of its back.
-It has large, round white eyes with big black pupils, which make it look startled. A round nose sits over a small mouth with several white teeth or feelers around it. Two big, thick claws reach forward, and thin legs bend out at the sides. The mushrooms are pinkish purple with pale yellow spots, one on each side of its back.
+It has large, round white eyes with big black pupils, which make it look startled. Five small ring-shaped spots mark its forehead. A round nose sits over a small mouth with several white teeth or feelers around it. Two big, thick claws reach forward, and thin legs bend out at the sides. The mushrooms are pinkish purple with pale yellow spots, one on each side of its back.
 
 #47 An orange crab-like insect almost completely covered by one huge mushroom.
 The mushroom cap is pinkish purple with yellow spots and rises to a rounded peak, several times taller than the insect beneath it. Its face is flat and has blank white eyes with no pupils, so it looks as if nobody is there. Two large curved claws hang down in front, and thin jointed legs show on both sides under the edge of the cap.
@@ -61,7 +61,7 @@ Only the upper part of it can be seen: a plain brown body with a rounded top. It
 #51 Three brown mole-like heads sticking up together out of one patch of broken ground.
 Each one looks just like Diglett: a smooth brown body with a rounded top, two upright black oval eyes and a flat pink nose. They stand close together at different heights, one tall at the back, one in front to the left and a shorter one to the right, leaning a little. Grey earth and stones are pushed up around them.
 
-#52 A cream-coloured cat standing on its back legs, with a gold coin on its forehead and a curled brown tail.
+#52 A cream-coloured cat hopping on its back legs, with a gold coin on its forehead and a tail with a curled brown tip.
 It lifts one paw beside its head, as if waving, and grins with its mouth wide open, showing two small fangs. Its eyes are big, with thin upright pupils. The coin is an oval, marked with lines across. Its ears are black, with brown inside. Six long, stiff whiskers stick out: two at the top and two on each side of its face. Its hind feet and the tip of its tail are brown.
 
 #53 A slender, cream-coloured big cat, walking on four long legs with a red jewel on its forehead.
@@ -92,10 +92,10 @@ Its head and body are one ball. It has big black and white eyes and a small pink
 It stands on two short legs with flat feet and raises one hand beside its head. Its eyes are round and stick up from the top of its body like a frog's. No mouth can be seen, only two tiny nostrils. The spiral covers nearly the whole front of its body. Its hands are thick and white, like mittens or boxing gloves.
 
 #62 A muscular blue frog-like creature with clenched white fists and a black spiral across its chest.
-It stands with its legs wide apart and its broad shoulders forward, ready to fight. Its eyes sit on top of its head, half closed in a hard glare. It has two small nostrils and no mouth that can be seen. The white patch with the spiral is smaller than Poliwhirl's and covers its chest. Its arms are thick, and its big white fists look like boxing gloves.
+It stands with its legs wide apart and its broad shoulders forward, ready to fight. Its eyes sit on top of its head, half closed in a hard glare. It has two small nostrils and no mouth that can be seen. The white patch with the spiral covers its chest. Its arms are thick, and its big white fists look like boxing gloves.
 
 #63 A yellow fox-like creature sitting on the ground, fast asleep with its head bowed.
-Its eyes are closed to thin lines. It has a pointed face and two pointed ears. Brown plates like armour cover its shoulders and chest. It sits with its thin legs stretched out and its hands resting between them. Its hands and feet are large, with thick, claw-like fingers and toes. A heavy yellow tail with one brown band curves up behind it.
+Its eyes are closed to thin lines. It has a pointed face and two pointed ears. Brown plates like armour cover its shoulders and chest. It sits with its thin legs stretched out and its hands resting in front of it, mostly hidden. Its feet are large, with thick, claw-like toes. A heavy yellow tail with one brown band curves up behind it.
 
 #64 A yellow fox-like creature with a long moustache, holding a silver spoon above its head.
 It crouches on thin, bent legs and lifts the spoon in one hand while the other hand is held up, open. Its eyes are narrow, and a small red mark sits on its forehead. Brown plates like armour cover its shoulders and chest, and three wavy red lines mark its belly. It has pointed ears and a thick, heavy yellow tail with a brown band.
@@ -104,13 +104,13 @@ It crouches on thin, bent legs and lifts the spoon in one hand while the other h
 It seems to float or sit in the air with its knees apart. Its head is pointed, with two tall, sharp ears like horns and narrow, clever eyes. The moustache is long and spreads out to both sides like two ragged ribbons, much wider than its head. Brown plates cover its shoulders, chest and knees. Its large feet have three toes with white claws, and it has no tail on show.
 
 #66 A small, strong, blue-grey creature like a child, throwing a punch towards the viewer.
-Its fist is huge at the front of the picture. It runs on one leg with its mouth open in an excited smile. It has large red eyes and three tan ridges on its head like a crest. Three short lines mark each side of its ribs. Its body is smooth and muscular, with a short, stubby tail that can just be seen.
+Its fist is huge at the front of the picture. It is running, one foot on the ground and the other leg lifted behind, with its mouth open in an excited smile. It has large red eyes and three tan ridges on its head like a crest. Three short lines mark each side of its ribs. Its body is smooth and muscular, with a short, stubby tail that can just be seen.
 
 #67 A very muscular purple-grey fighter with a lizard's face, standing with its fists on its hips.
 It wears a gold champion's belt with a letter P on the buckle, over what looks like black trunks. Red marks like raised veins run across its arms. Its snout is wide, with a few pointed teeth showing in a confident smile, and it looks off to the side with a red eye. Three grey ridges run over the top of its head. It has bare feet with five toes.
 
 #68 A huge, muscular, blue-grey fighter with four arms, two raised in fists and two held out open.
-It stands with its legs apart, in black trunks with a gold champion's belt. Its face has thick yellow lips, open in a shout, and red eyes. Three tan ridges stand up on its head like a crest. All four arms are as thick as its legs, and every muscle on its chest and stomach stands out.
+It stands with its legs apart, in black trunks with a gold champion's belt. Its face has thick yellow lips, open in a shout, and red eyes. Tan ridges stand up on its head like a crest. All four arms are as thick as its legs, and every muscle on its chest and stomach stands out.
 
 #69 A thin plant with a yellow bell-shaped head, a round pink mouth and roots for feet.
 Its head looks like a flower hanging from the top of a thin, brown, bendy stem. It has two tiny black eyes, and its mouth is a ring of pink lips that sticks forward as if it is whistling. Two green leaves grow from the stem like arms. At the bottom the stem splits into two thin legs that end in spreading roots.
@@ -119,7 +119,7 @@ Its head looks like a flower hanging from the top of a thin, brown, bendy stem. 
 Its body is a single fat bell lying on its side, with the mouth at the wide end and a curled brown stem at the other. The eyes are round and white with black pupils and stare straight ahead. A few green spots mark its back above the eyes. It has no legs, only the big pointed leaf on each side.
 
 #71 A large yellow pitcher plant with a gaping mouth, sharp teeth and a leaf over the top like a lid.
-Its body is shaped like a tall jug, yellow with green spots, and wide at the bottom. The mouth is open at the top, black inside, with pink lips and a few pointed white teeth. The leaf above it hides any eyes. A long brown vine grows from the top, passes behind its body and ends in a small yellow-green bulb. Two big leaves stick out at the sides like arms.
+Its body is shaped like a tall jug, yellow with green spots, and wide at the bottom. The mouth is open at the top, black inside, with pink lips and two pointed white teeth standing up from the lower one. Two narrow white eyes peer out from just under the lower lip. A long brown vine grows from the top, passes behind its body and ends in a small yellow-green bulb. Two big leaves stick out at the sides like arms.
 
 #72 A light blue jellyfish with large, shiny red jewels on its head and two long grey tentacles.
-Its body is a smooth blue dome, with a big round red jewel on each side and a smaller one in the middle at the front. Below them is a pointed, beak-like part. Under that the dome flares out like a skirt, black underneath, where the two tentacles come out. They are thin at first and widen into flat paddles at the ends.
+Its body is a smooth blue dome, with a big round red jewel on each side and a smaller one in the middle at the front. Below them is a pointed, beak-like part, and beside it, low on the head, a narrow white eye. Under that the dome flares out like a skirt, black underneath, where the two tentacles come out. They are thin at first and widen into flat paddles at the ends.

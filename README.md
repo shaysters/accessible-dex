@@ -8,7 +8,7 @@ It lists every Pokémon from Generation 1 to Generation 9, with their Mega, regi
 
 ## Starting
 
-Open `DexForAll.exe`. It needs Windows 10 or 11 and nothing else. The first time you open a Pokémon it needs the internet for the picture, cry and Pokédex entries, which are then kept. Tools, Download everything, gets them all at once, about 220 megabytes.
+Open `DexForAll.exe`. It needs Windows 10 or 11 and nothing else. The first time you open a Pokémon it needs the internet for the picture, cry and Pokédex entries, which are then kept. Tools, Download everything, gets them all at once, about 200 megabytes.
 
 ## Using it
 

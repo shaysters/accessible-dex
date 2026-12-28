@@ -80,7 +80,8 @@ public sealed class MediaTests : IDisposable
         int kept = Directory.GetFiles(Path.Combine(folder.Path, "Pictures"), "*.png").Length;
         Assert.InRange(kept, 90, 200);
         web.Asked.Clear();
-        Assert.Equal(0, (await media.Everything(null, default)).Failed);
+        int all = Known.Dex.Data.Entries.Length + 1;
+        Assert.Equal(new DownloadProgress(all, all, 0), await media.Everything(null, default));
         Assert.Equal(Known.Dex.Data.Entries.Length - kept, web.Asked.Count(address => address.EndsWith(".png")));
         Assert.Empty(Directory.GetFiles(folder.Path, "*.part", SearchOption.AllDirectories));
         web.Down = true;

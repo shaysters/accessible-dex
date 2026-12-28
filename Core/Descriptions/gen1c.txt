@@ -11,16 +11,16 @@ Its body is a rough, lumpy ball of rock with pebbles stuck to it, and a jagged r
 Its shell is made of large grey-green stone plates fitted together, and it is far bigger than the rest of its body. The head is low at the front, with an angry red eye and an open mouth with a few pointed teeth. Its arms are raised, with three white claws on each hand. The legs are thick, and the feet have long white claws.
 
 #77 A cream-coloured pony with a mane and tail made of fire.
-It stands on four slim legs with dark blue hooves and looks to the side. Its eye is large, dark and gentle. Flames in yellow and orange sweep up from its forehead like a head of hair, run down the back of its neck and along its back, and form its tail. More flames burn at the back of its legs. Its ears are pointed and red inside.
+It stands on four slim legs with dark blue hooves and looks to the side. Its eye is large, dark and gentle. Flames in yellow and orange sweep up from its forehead like a head of hair, run down the back of its neck and along its back, and form its tail. More flames burn at the back of its legs. The ear we can see is pointed and red inside.
 
 #78 A tall, cream-coloured horse with a horn on its forehead and a mane and tail of streaming flames.
-It lifts one front leg high, as if trotting, and turns its head to look behind it. Its horn is short and sharp, and its red eyes are narrow. The flames are orange and yellow. They blaze up behind its head, flow from its neck and back, and burn at the back of its legs, trailing out to the side as if blown by the wind. Its hooves are dark blue.
+It lifts one front leg high, as if trotting, and turns its head to look behind it. Its horn is short and sharp, and its red eye is narrow. The flames are orange and yellow. They blaze up behind its head, flow from its neck and back, and burn at the back of its legs, trailing out to the side as if blown by the wind. Its hooves are dark blue.
 
 #79 A pink creature like a lazy hippo, lying on its belly with a dreamy, empty look.
-Its eyes are round and white with tiny pupils that stare at nothing. The muzzle is wide and cream coloured, and its mouth hangs open in a slack smile with small blunt teeth. Its ears are little curls. It stretches out its short legs, each with one white claw. A long, thick tail curves up over its back and gets paler towards the tip.
+Its eyes are round and white with tiny pupils that stare at nothing. The muzzle is wide and cream coloured, and its mouth hangs open in a slack smile with two tiny pointed teeth. Its ears are little curls. It stretches out its short legs, each with one white claw. A long, thick tail curves up over its back and gets paler towards the tip.
 
 #80 A pink creature standing upright with a cream belly and a large grey shell with a face biting its tail.
-It has the same blank white eyes and wide cream muzzle as Slowpoke, with a happy open smile and two small pointed teeth. Its ears are small curls. It rests its hands on its striped, cream-coloured belly. Behind it is a spiral shell, blue-grey with spikes, that has angry eyes of its own and a mouth full of teeth clamped onto its tail.
+It has the same blank white eyes and wide cream muzzle as Slowpoke, with a happy open smile and two small pointed teeth. Its ears are small curls. It rests its hands on its striped, cream-coloured belly. Behind it is a spiral shell, blue-grey with spikes and darker spots, that has angry eyes of its own and a mouth full of teeth clamped onto its tail.
 
 #81 A floating steel ball with one large eye and a horseshoe magnet on each side.
 Its body is smooth and pale blue-grey, like polished metal. The single eye is a white circle with a tiny black dot in the middle, which gives it a blank stare. A large screw sticks out of the top of its head, and two smaller screws with crosses are set into the front. The magnets are grey with one red tip and one blue tip each, and stick out like arms.
@@ -29,7 +29,7 @@ Its body is smooth and pale blue-grey, like polished metal. The single eye is a 
 Each ball looks like Magnemite: smooth, pale blue-grey metal with a round white eye that has a tiny black dot in it. One sits on top and two below, side by side. A screw sticks out of each of them, the biggest at the top. Smaller screws hold the group together. The magnets are grey with red and blue tips and point outwards in all directions, two for each ball.
 
 #83 A brown duck with a stern face, holding a long green leek like a sword.
-It grips the leek in one wing, which it uses like a hand. The leek is white at the bottom and green at the top, and as tall as the duck itself. A black mark shaped like a letter V sits on its forehead like an angry frown. Its bill and webbed feet are yellow-orange. Three thick feathers stand up on its head. Its belly is paler than its back, and its tail is short and pointed.
+It grips the leek in one wing, which it uses like a hand. The leek is white at the bottom and green at the top, and almost as tall as the duck itself. A black mark shaped like a letter V sits on its forehead like an angry frown. Its bill and webbed feet are yellow-orange. Three thick feathers stand up on its head. Its belly is paler than its back, and its tail is short and pointed.
 
 #84 A round brown bird with two heads on two long, thin black necks.
 Its body is a ball of short, rough brown feathers with no wings at all. The heads are smaller balls of the same feathers, each with a black eye and a long, thin, tan beak. One head looks to the left and the other looks up to the right. Its legs are tan and bare, with large toes and grey claws, and it seems to be running on one foot.
@@ -62,19 +62,19 @@ Its body is only a smooth, round, black head. The eyes are huge and white with s
 Its head is wide, with two long pointed ears or horns. The narrow white eyes slant upwards, and its mouth is open in a wild grin with sharp teeth and a pink tongue. Ragged spikes stick out from the back of its body, which tapers to a point and has no legs. The hands have three long, thick claws each. One floats in front of it and one below.
 
 #94 A plump, dark purple ghost with glowing red eyes and a huge, wicked grin.
-Its body and head are one round shape, with short arms spread wide and short legs, as if it is skipping towards you. The eyes are red and slanted. Its smile runs from one side of its face to the other, packed with large, square white teeth. It has two long pointed ears and a row of spikes down its back. A short, pointed tail can just be seen between its legs.
+Its body and head are one round shape, with short arms spread wide and short legs, as if it is skipping towards you. The eyes are red and slanted. Its smile runs from one side of its face to the other, packed with large, square white teeth. It has two long pointed ears, with a few jagged spikes sticking up behind its head. A short, pointed tail can just be seen between its legs.
 
 #95 A giant snake made of grey boulders, with a stone horn on its head.
-Its body is a chain of rough rocks that arches up and curls round like a question mark, each boulder smaller than the last down to the pebbles at its tail. The head is a large rock with a heavy jaw, narrow white eyes and a stern, slightly open mouth. The horn is long and thin and stands straight up from the top of its head.
+Its body is a chain of rough rocks that arches up and curls round like a question mark, large in the arch and shrinking to pebbles at its tail. The head is a large rock with a heavy jaw, narrow white eyes and a stern, slightly open mouth. The horn is long and thin and stands straight up from the top of its head.
 
-#96 A plump creature like a tapir, yellow on top and brown below, with a short trunk.
-It looks as if it is wearing brown trousers, because the two colours meet in a wavy line round its waist. It throws one arm up and the other out to the side, with its mouth wide open, as if yawning or cheering. Its eyes are half closed. The nose is a short, wrinkled trunk that bends down. It has small round ears and two yellow toes on each foot.
+#96 A plump creature like a tapir, yellow on top and dark grey-brown below, with a short trunk.
+It looks as if it is wearing dark trousers, because the two colours meet in a wavy line round its waist. It throws one arm up and the other out to the side, with its mouth wide open, as if yawning or cheering. Its eyes are half closed. The nose is a short, wrinkled trunk that bends down. One small ear can be seen, dark inside, and each foot has two yellow toes.
 
 #97 A yellow creature like a person, with a big nose, a white furry collar and a pendulum swinging from its hand.
 It stands with its knees bent and both arms raised, like a wizard casting a spell. From one hand hangs a string with a round metal ring at the end. Its eyes are narrow and sly, and it has a small, crooked smile. The nose is long and droops to a point. It has two tall, pointed ears that are brown inside. The collar is thick, white and ragged.
 
 #98 A small crab, orange on top and cream below, holding up two big orange claws.
-Both claws are the same size, each as tall as its body, and open at the top. It has round white eyes with tiny black pupils, and two short, blunt horns between them. A pointed tooth sticks up at each side of its mouth. It stands on thin, pale, jointed legs that spread out to the sides.
+Both claws are the same size, each as tall as its body, with their pincers open towards each other. It has round white eyes with tiny black pupils, and two short, blunt horns between them. A pointed tooth sticks up at each side of its mouth. It stands on thin, pale, jointed legs that spread out to the sides.
 
 #99 A crab with one gigantic orange claw, much bigger than its whole body.
 The other claw is small and thin. Its shell is orange on top and cream below, with a row of points along the front like teeth and one larger spike at each side. The eyes are narrow and look annoyed. Five or so orange points stand up on its head like a crown. It stands on thin pale legs, spread wide to carry the weight of the claw.
@@ -83,25 +83,25 @@ The other claw is small and thin. Its shell is orange on top and cream below, wi
 It looks almost exactly like a Poké Ball without a button. The surface is smooth and shiny. A straight line around the middle separates the two colours. The eyes are white, slanted and set just above the line, with deep creases between them, so it seems to be glaring at someone. It has no mouth, arms or legs.
 
 #101 A ball, white on top and red below, with a wide, mischievous grin.
-It looks like a Poké Ball turned upside down and is larger than Voltorb. Its surface is smooth and shiny. The eyes are two tiny upright lines, with thick zigzag eyebrows raised above them. The mouth lies in the red half and stretches wide, showing a few big, pale teeth. It has no arms or legs.
+It looks like a Poké Ball turned upside down. Its surface is smooth and shiny. The eyes are two tiny upright lines, with thin black zigzag eyebrows raised above them. The mouth lies in the red half and stretches wide, showing a few big, pale teeth. It has no arms or legs.
 
 #102 Six pink eggs huddled together, each with a face of its own.
 Five of them have eyes and a mouth. One in the middle smirks, while the others frown, sulk or scowl. Most of the shells have cracks in them. The sixth egg, at the back on the left, is broken open at the top, with yellow yolk showing inside and no face. They sit on the ground in a loose group, with no arms or legs.
 
 #103 A walking palm tree with a thick brown trunk and three round yellow heads under its leaves.
-It sits on the ground with its two short legs stretched out, showing the soles of its large feet, which have white claws. The heads hang below the leaves like coconuts, each with a face. Two face forward, one laughing with its mouth open and the other smiling calmly, and the third is half hidden behind. The leaves are long, green and pointed and spread out in all directions. It has no arms.
+It sits on the ground with its two short legs stretched out, showing the soles of its large feet, which have white claws. The heads hang below the leaves like coconuts, each with a face. Two face forward, one laughing and showing two fangs and the other smiling calmly, and the third, darker in the shade, is half hidden behind. The leaves are long, green and pointed and spread out in all directions. It has no arms.
 
 #104 A small brown creature that wears a skull as a helmet and carries a bone.
-The skull covers its whole head and is too big for it, with two horns on top and a large hole for each eye. A sad or worried brown eye looks out through the hole. The body is brown with a round cream belly. It holds the bone in one hand, pointed down at the ground. Its feet are short, with one white claw each, and it has a short tail.
+The skull covers its whole head and is too big for it, with two horns on top and a large eye hole on the side we see. A sad or worried dark eye looks out through it. The body is brown with a round cream belly. It holds the bone in one hand, pointed down at the ground. Its feet are short, with one white claw each, and it has a short tail.
 
 #105 A brown creature with a skull for a head, swinging a bone above it like a weapon.
 The skull fits its head tightly, with short horns at the sides and long, straight jaws, and it looks fierce. A narrow brown eye glares out of it. The bone is long and is held up behind its head, gripped in one fist, while the other arm reaches forward. Its body is brown with a cream belly marked with lines, and it has a thick tail with a small spike near the end.
 
 #106 A brown fighter with no neck and no mouth, kicking one long, springy leg out to the side.
-Its body and head are one shape, like a smooth sack, with two slanted eyes set in the middle. Its legs are ringed in pale bands like springs or bandages. One leg stands on the ground, and the other is stretched straight out in a high kick, showing three white claws and a yellow pad on the sole. Its arms are ringed too, and are held up in a fighting pose.
+Its body and head are one shape, like a smooth sack, with one narrow, slanted eye showing near the top. Its legs are ringed in pale bands like springs or bandages. One leg stands on the ground, and the other is stretched straight out in a high kick, showing three white claws and a yellow pad on the sole. Its arms are ringed too. One is bent in front of its body, and the other reaches out behind.
 
 #107 A lean brown fighter in red boxing gloves and a light purple tunic, throwing a punch.
-One arm is stretched out in a punch and the other glove is held close to its chin. Its head has several blunt points on top, like a crown, and its blue eyes are fixed on its target. It wears a short, pleated, light purple tunic with a black belt, and shoes of the same colour. Its shoulders are covered by broad pads like the rest of its brown skin.
+One arm is stretched out in a punch and the other glove is held close to its chin. Its head has several blunt points on top, like a crown, and its blue eyes are fixed on its target. It wears a short, pleated, light purple tunic with a black belt, and a shoe of the same colour on the foot we can see. Its shoulders are covered by broad pads like the rest of its brown skin.
 
 #108 A plump pink creature with a gigantic tongue hanging out of its mouth, almost down to the ground.
 The tongue is wide and pale pink, and longer than its arms. It stands on two thick legs, with small dark eyes and a smooth, round head. Its belly has curved cream stripes, and there is a cream ring on its knee. Its arms are short, with one small white claw each. Behind it is a thick, curled tail, nearly as big as its body.

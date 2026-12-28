@@ -26,6 +26,8 @@ internal sealed class MainForm : AppearanceForm
     private readonly FlowLayoutPanel badges = new() { AccessibleName = "", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Dock = DockStyle.Fill };
     private readonly Label title = new() { AutoSize = true, UseMnemonic = false, Dock = DockStyle.Fill };
     private readonly MenuStrip menu = new() { AccessibleName = "Menu" };
+    private readonly Panel choices = new() { AccessibleName = "", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
+    private TableLayoutPanel left = null!;
     private CancellationTokenSource opening = new();
     private bool filling, checking;
 
@@ -89,6 +91,8 @@ internal sealed class MainForm : AppearanceForm
         FormClosing += (_, _) => { closing.Cancel(); app.Player.Stop(); };
         Refill(quiet: true);
         ActiveControl = List;
+        // Large words need all the room there is.
+        if (app.Settings.Value.Text != TextSize.Normal) WindowState = FormWindowState.Maximized;
     }
 
     private (CheckBox Box, Mark Mark)[] Marked => [(Seen, Mark.Seen), (Caught, Mark.Caught), (Favourite, Mark.Favourite)];
@@ -124,7 +128,7 @@ internal sealed class MainForm : AppearanceForm
 
     private void Lay()
     {
-        var filters = new TableLayoutPanel { AccessibleName = "", AutoSize = true, Dock = DockStyle.Fill, ColumnCount = 2 };
+        var filters = new TableLayoutPanel { AccessibleName = "", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Dock = DockStyle.Top, ColumnCount = 2 };
         filters.ColumnStyles.Add(new(SizeType.AutoSize));
         filters.ColumnStyles.Add(new(SizeType.Percent, 100));
         int tab = 0;
@@ -133,21 +137,25 @@ internal sealed class MainForm : AppearanceForm
             var words = Ui.Label(label);
             words.TabIndex = tab;
             box.TabIndex = tab + 1;
+            // A wide box would push the column past its edge when the text is large. It still fills the space there is.
+            box.Width = 60;
             filters.Controls.Add(words, 0, tab / 2);
             filters.Controls.Add(box, 1, tab / 2);
             tab += 2;
         }
         Forms.TabIndex = tab;
-        filters.Controls.Add(Forms, 1, tab / 2);
-        var left = Ui.Stack(List, filters, List);
+        filters.Controls.Add(Forms, 0, tab / 2);
+        filters.SetColumnSpan(Forms, 2);
+        choices.Controls.Add(filters);
+        left = Ui.Stack(List, choices, List);
         var marks = Ui.Row(Cry, Seen, Caught, Favourite);
         var right = new TableLayoutPanel { AccessibleName = "", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6, Padding = new(6) };
         foreach (var style in new RowStyle[] { new(SizeType.AutoSize), new(SizeType.AutoSize), new(SizeType.Percent, 42), new(SizeType.Percent, 40), new(SizeType.AutoSize), new(SizeType.Percent, 18) }) right.RowStyles.Add(style);
         int place = 0;
         foreach (var part in new Control[] { title, badges, Picture, About, marks, Links }) { part.TabIndex = place; right.Controls.Add(part, 0, place++); }
         var split = new TableLayoutPanel { AccessibleName = "", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
-        split.ColumnStyles.Add(new(SizeType.Percent, 38));
-        split.ColumnStyles.Add(new(SizeType.Percent, 62));
+        split.ColumnStyles.Add(new(SizeType.Percent, 40));
+        split.ColumnStyles.Add(new(SizeType.Percent, 60));
         left.TabIndex = 0;
         right.TabIndex = 1;
         split.Controls.Add(left, 0, 0);
@@ -168,6 +176,12 @@ internal sealed class MainForm : AppearanceForm
         menu.Font = Font = new Font("Segoe UI", size);
         title.Font = new Font("Segoe UI", size * 1.7f, FontStyle.Bold);
         if (old.Size != size && !old.IsSystemFont) old.Dispose();
+        // Large choices would push the list off a small screen, so they share the height and scroll to the one in use.
+        bool share = app.Settings.Value.Text != TextSize.Normal;
+        choices.AutoSize = !share;
+        choices.AutoScroll = share;
+        left.RowStyles[0] = share ? new(SizeType.Percent, 50) : new(SizeType.AutoSize);
+        left.RowStyles[1] = new(SizeType.Percent, share ? 50 : 100);
     }
 
     private DexQuery Query => new(Search.Text, (int?)Chosen(Generations), (int?)Chosen(Types), (int?)Chosen(SecondTypes), (string?)Chosen(Colors), (string?)Chosen(Shapes),
@@ -366,7 +380,7 @@ internal sealed class MainForm : AppearanceForm
 
     private void DownloadAll()
     {
-        if (!Ask("This downloads every picture, cry and Pokédex entry, about 220 megabytes, so the app works without the internet. You can stop it and go on later. Start now?")) return;
+        if (!Ask("This downloads every picture, cry and Pokédex entry, about 200 megabytes, so the app works without the internet. You can stop it and go on later. Start now?")) return;
         using var dialog = new DownloadDialog(app.Media.Everything) { Font = Font };
         dialog.ShowDialog(this);
     }
