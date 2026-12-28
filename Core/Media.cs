@@ -36,14 +36,20 @@ internal sealed class Media
         return path;
     }
 
+    private static readonly string[] Endings = [".ogg", ".mp3", ".wav"];
+
     /// <returns>The sound file, or null when there is no cry. Its ending says what is really in it, because the names online do not.</returns>
     internal async Task<string?> Cry(int id, bool classic, CancellationToken c)
     {
         foreach (string kind in classic ? ["legacy", "latest"] : new[] { "latest" })
         {
             string start = Path.Combine(folder, "Cries", $"{id}{(kind == "legacy" ? "-classic" : "")}");
-            foreach (string ending in new[] { ".ogg", ".mp3", ".wav" }) if (File.Exists(start + ending)) return start + ending;
-            if (await Get($"{Cries}{kind}/{id}.ogg", c).ConfigureAwait(false) is not { } sound) continue;
+            foreach (string ending in Endings) if (File.Exists(start + ending)) return start + ending;
+            byte[]? sound;
+            try { sound = await Get($"{Cries}{kind}/{id}.ogg", c).ConfigureAwait(false); }
+            // Without the internet, the newer cry is better than none, if it was kept.
+            catch (HttpRequestException) when (kind == "legacy" && Endings.Any(ending => File.Exists(Path.Combine(folder, "Cries", id + ending)))) { continue; }
+            if (sound == null) continue;
             string path = start + (Sound.Ending(sound) ?? throw new HttpRequestException("That was not a sound"));
             await Keep(path, sound, c).ConfigureAwait(false);
             return path;
@@ -82,7 +88,7 @@ internal sealed class Media
         progress?.Report(new(done, all, failed));
         await Parallel.ForEachAsync(entries, new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = c }, async (entry, c) =>
         {
-            try { await Picture(entry.Id, c).ConfigureAwait(false); await Cry(entry.Id, false, c).ConfigureAwait(false); }
+            try { await Picture(entry.Id, c).ConfigureAwait(false); await Cry(entry.Id, false, c).ConfigureAwait(false); if (entry.IsDefault && entry.Generation <= 5) await Cry(entry.Id, true, c).ConfigureAwait(false); }
             catch (HttpRequestException) { Interlocked.Increment(ref failed); }
             int now = Interlocked.Increment(ref done);
             progress?.Report(new(now, all, Volatile.Read(ref failed)));

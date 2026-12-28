@@ -48,6 +48,16 @@ public sealed class MediaTests : IDisposable
     }
 
     [Fact]
+    public async Task Without_the_internet_a_newer_cry_stands_in_for_an_older_one()
+    {
+        web.Pages[Cry + "latest/25.ogg"] = "OggSxxxx"u8.ToArray();
+        await media.Cry(25, false, default);
+        web.Down = true;
+        Assert.EndsWith("25.ogg", await media.Cry(25, true, default));
+        await Assert.ThrowsAsync<HttpRequestException>(() => media.Cry(1, true, default));
+    }
+
+    [Fact]
     public async Task Entries_are_English_joined_and_mended()
     {
         web.Pages["https://pokeapi.co/api/v2/pokemon-species/25/"] = JsonSerializer.SerializeToUtf8Bytes(new
@@ -98,6 +108,9 @@ public sealed class MediaTests : IDisposable
         DexUpdate.Save(folder.Path, fresh);
         Assert.NotNull(DexUpdate.Load(folder.Path).Find(5000));
         DexUpdate.Save(folder.Path, fresh with { Entries = fresh.Entries[5..] });
+        Assert.Null(DexUpdate.Load(folder.Path).Find(5000));
+        // Data fetched by an app that built it differently.
+        DexUpdate.Save(folder.Path, fresh with { Format = packed.Format - 1 });
         Assert.Null(DexUpdate.Load(folder.Path).Find(5000));
         File.WriteAllText(Path.Combine(folder.Path, "Dex.json"), "{");
         Assert.Equal(packed.Built, DexUpdate.Load(folder.Path).Data.Built);

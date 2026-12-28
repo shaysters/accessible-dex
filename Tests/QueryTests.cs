@@ -22,6 +22,8 @@ public sealed class QueryTests : IDisposable
     [Theory]
     [InlineData("pikachu", "Pikachu"), InlineData("25", "Pikachu"), InlineData("#025", "Pikachu"), InlineData("flabebe", "Flabébé"), InlineData("mr mime", "Mr. Mime"), InlineData("farfetchd", "Farfetch’d"),
      InlineData("mew", "Mew"), InlineData("nidoran female", "Nidoran♀"), InlineData("  Ho Oh ", "Ho-Oh"), InlineData("mega char", "Mega Charizard X")]
+    [InlineData("raichu alola", "Alolan Raichu")]
+    [InlineData("charizard mega y", "Mega Charizard Y")]
     public void Search_finds_what_people_type(string typed, string first) => Assert.Equal(first, Run(new(typed))[0]);
 
     [Fact]

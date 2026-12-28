@@ -14,12 +14,14 @@ internal sealed record DexQuery(string Search = "", int? Generation = null, int?
     internal Entry[] Run(Dex dex, Collection collection)
     {
         string word = Plain(Search);
+        // Each word counts, in any order, so "raichu alola" finds Alolan Raichu.
+        string[] words = [.. Search.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(Plain)];
         int? number = int.TryParse(Search.Trim().TrimStart('#'), out int typed) ? typed : null;
         if (word == "" && Search.Trim() != "") return [];
         // A form cannot be found by name, by group or by its mark if it is left out, so those always look at forms.
         bool forms = Forms || word != "" && number == null || Group is Group.Mega or Group.Gigantamax or Group.Regional || Marks is MarkFilter.Seen or MarkFilter.Caught or MarkFilter.Favourite;
         var found = dex.Data.Entries.Where(entry => (forms || entry.IsDefault) && Fits(entry, dex.SpeciesOf(entry), collection) &&
-            (word == "" || (number is { } n ? entry.SpeciesId == n : Plain(entry.Name).Contains(word))));
+            (word == "" || (number is { } n ? entry.SpeciesId == n : words.All(Plain(entry.Name).Contains))));
         var sorted = Sort == SortBy.Name
             ? found.OrderBy(entry => dex.SpeciesOf(entry).Name, StringComparer.InvariantCultureIgnoreCase).ThenBy(entry => entry.IsDefault ? 0 : 1).ThenBy(entry => entry.Id)
             : found.OrderBy(entry => entry.SpeciesId).ThenBy(entry => entry.IsDefault ? 0 : 1).ThenBy(entry => entry.Id);

@@ -36,7 +36,7 @@ internal static class DexUpdate
     {
         var packed = Dex.Packed();
         var kept = new JsonStore<DexData>(folder, FileName, packed.Data, disposable: true).Value;
-        if (kept.Built <= packed.Data.Built || Compare(packed.Data, kept) == null) return packed;
+        if (kept.Format != packed.Data.Format || kept.Built <= packed.Data.Built || Compare(packed.Data, kept) == null) return packed;
         try { return new(kept); }
         catch (Exception error) when (error is ArgumentException or NullReferenceException) { return packed; }
     }

@@ -3,6 +3,9 @@ namespace AccessibleDex;
 /// <summary>Turns PokéAPI's tables into the app's own data. Used when the app is made and when it looks for new Pokémon.</summary>
 internal sealed class DexBuilder
 {
+    /// <summary>Goes up when the builder makes something better, so data an earlier version of the app fetched is not used instead.</summary>
+    internal const int Format = 1;
+
     internal static readonly string[] Tables =
     [
         "pokemon", "pokemon_species", "pokemon_species_names", "pokemon_forms", "pokemon_form_names", "pokemon_types", "pokemon_stats", "pokemon_abilities", "pokemon_evolution",
@@ -84,7 +87,9 @@ internal sealed class DexBuilder
         {
             int to = row.Int("evolved_species_id"), from = parents[to];
             return (From: pokemonOfForm.GetValueOrDefault(row.Int("required_pokemon_form_id"), defaults[from]), To: pokemonOfForm.GetValueOrDefault(row.Int("evolved_pokemon_form_id"), defaults[to]), How: How(row));
-        }).GroupBy(one => (one.From, one.To)).Select(same => new Evolution(same.Key.From, same.Key.To, string.Join(", or ", same.Select(one => one.How).Distinct()))).ToArray();
+        }).GroupBy(one => (one.From, one.To)).Select(same => new Evolution(same.Key.From, same.Key.To, Told.GetValueOrDefault((same.Key.From, same.Key.To)) ?? string.Join(", or ", same.Select(one => one.How).Distinct()))).ToList();
+        // The tables only know the one in the chest.
+        if (evolutions.Find(one => one is { From: 999, To: 1000 }) is { } coins && entries.Any(entry => entry.Id == 10263) && !evolutions.Any(one => one.From == 10263)) evolutions.Add(coins with { From = 10263 });
 
         var usedAbilities = entries.SelectMany(entry => entry.Abilities).Select(one => one.Id).ToHashSet();
         var effects = table("ability_prose").Rows.Where(row => row.Int("local_language_id") == 9).ToDictionary(row => row.Int("ability_id"), row => PlainText(row["short_effect"]));
@@ -97,8 +102,8 @@ internal sealed class DexBuilder
         var versionNames = English("version_names", "version_id");
         var versions = table("versions").Rows.Select(row => new GameVersion(row.Int("id"), row["identifier"], versionNames.GetValueOrDefault(row.Int("id")) ?? Tidy(row["identifier"]))).ToArray();
 
-        var data = new DexData(built, generations, realTypes, [.. efficacy.Where(one => realTypes.Any(type => type.Id == one.Attack) && realTypes.Any(type => type.Id == one.Target) && one.Percent != 100)],
-            abilities, versions, species, entries, evolutions);
+        var data = new DexData(Format, built, generations, realTypes, [.. efficacy.Where(one => realTypes.Any(type => type.Id == one.Attack) && realTypes.Any(type => type.Id == one.Target) && one.Percent != 100)],
+            abilities, versions, species, entries, [.. evolutions]);
         Check(data);
         return data;
     }
@@ -126,6 +131,16 @@ internal sealed class DexBuilder
 
     private static string A(string thing) => ("AEIOU".Contains(thing[0]) ? "an " : "a ") + thing;
 
+    /// <summary>Evolutions the tables do not tell apart.</summary>
+    private static readonly Dictionary<(int From, int To), string> Told = new()
+    {
+        [(790, 791)] = "at level 53 in Sun, Ultra Sun, Sword or Scarlet",
+        [(790, 792)] = "at level 53 in Moon, Ultra Moon, Shield or Violet",
+        [(412, 413)] = "at level 20 if it is female and wears a plant cloak",
+        [(412, 10004)] = "at level 20 if it is female and wears a sandy cloak",
+        [(412, 10005)] = "at level 20 if it is female and wears a trash cloak"
+    };
+
     /// <summary>How a Pokémon evolves, worded to follow "Evolves into Raichu".</summary>
     private string How(Table.Row row)
     {
@@ -148,7 +163,7 @@ internal sealed class DexBuilder
                 10 => $"at level {level} in a battle",
                 11 or 12 or 14 => $"by using {Move("used_move_id")} {row.Int("minimum_move_count")} times" + (trigger == 11 ? " in agile style" : trigger == 12 ? " in strong style" : ""),
                 13 => $"by losing at least {row.Int("minimum_damage_taken")} HP to recoil without fainting",
-                15 => "by defeating three Bisharp that hold a Leader's Crest",
+                15 => "by levelling up after defeating three Bisharp that hold a Leader’s Crest",
                 16 => "by levelling up with 999 Gimmighoul Coins",
                 17 => "by using 400 Meltan Candies in Pokémon GO",
                 _ => "in a special way"

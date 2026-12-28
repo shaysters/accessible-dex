@@ -65,6 +65,17 @@ public sealed class MainFormTests
     });
 
     [Fact]
+    public void Every_evolution_can_be_opened_from_the_first_stage() => Sta.Run(desk =>
+    {
+        desk.Go("Bulbasaur");
+        desk.Form.Links.SelectedIndex = 1;
+        desk.Form.Follow();
+        Assert.Equal("Venusaur", desk.Form.Current!.Name);
+        desk.Form.Back();
+        Assert.Equal("Bulbasaur", desk.Form.Current!.Name);
+    });
+
+    [Fact]
     public void Choices_and_search_work_together_and_can_be_cleared() => Sta.Run(desk =>
     {
         var Form = desk.Form;

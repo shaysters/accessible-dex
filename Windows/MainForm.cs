@@ -380,9 +380,11 @@ internal sealed class MainForm : AppearanceForm
         }
         string word = mark switch { Mark.Seen => "seen", Mark.Caught => "caught", _ => "a favourite" };
         var (marked, all) = app.Collection.Count(app.Dex, mark);
-        string total = mark == Mark.Favourite ? $"{marked:N0} favourite{(marked == 1 ? "" : "s")}" : $"{marked:N0} of {all:N0} {word}";
+        string total = mark == Mark.Favourite ? Favourites(marked) : $"{marked:N0} of {all:N0} {word}";
         Say($"{entry.Name} is {(on ? "" : "no longer ")}{word}. {total}.");
     }
+
+    private static string Favourites(int number) => $"{number:N0} favourite{(number == 1 ? "" : "s")}";
 
     internal string Totals()
     {
@@ -391,7 +393,7 @@ internal sealed class MainForm : AppearanceForm
             var (seen, all) = app.Collection.Count(app.Dex, Mark.Seen, generation);
             return $"{seen:N0} seen and {app.Collection.Count(app.Dex, Mark.Caught, generation).Marked:N0} caught out of {all:N0}";
         }
-        string text = $"All: {Count(null)}, {app.Collection.Count(app.Dex, Mark.Favourite).Marked:N0} favourites.";
+        string text = $"All: {Count(null)}, {Favourites(app.Collection.Count(app.Dex, Mark.Favourite).Marked)}.";
         return Chosen(Generations) is int chosen ? $"Generation {chosen}: {Count(chosen)}. {text}" : text;
     }
 

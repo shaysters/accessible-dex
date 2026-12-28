@@ -33,6 +33,11 @@ internal static class PageText
         if (picture == null) Line(Descriptions.NoPicture.Contains(entry.Id) ? "There is no picture of this form." : "This picture has not been described yet.");
         else { Line(picture.Short); Line(picture.Full); }
 
+        Part("Evolutions");
+        var evolutions = Evolutions(dex, entry);
+        if (evolutions.Length == 0) Line("It does not evolve.");
+        foreach (var one in evolutions) Line(one.Text);
+
         Part("In battle");
         foreach (var (title, wanted) in new (string, double)[] { ("Very weak to (4 times damage)", 4), ("Weak to (double damage)", 2), ("Resists (half damage)", .5), ("Strongly resists (quarter damage)", .25), ("Not affected by", 0) })
         {
@@ -75,10 +80,37 @@ internal static class PageText
         return text.ToString();
     }
 
+    /// <summary>Everything it came from, nearest first, then everything it can become, each branch to its end.</summary>
+    internal static PageLink[] Evolutions(Dex dex, Entry entry)
+    {
+        var own = dex.Evolving(entry);
+        var lines = new List<PageLink>();
+        var met = new HashSet<int> { own.Id };
+        string Name(int id) => dex.Find(id)!.Name;
+        void Before(int id)
+        {
+            foreach (var one in dex.OutOf(id).Where(one => met.Add(one.From)))
+            {
+                lines.Add(new(one.From, $"{(id == entry.Id ? "Evolves" : $"{Name(id)} evolves")} from {Name(one.From)}, {one.How}"));
+                Before(one.From);
+            }
+        }
+        void After(int id)
+        {
+            foreach (var one in dex.Into(id).Where(one => met.Add(one.To)))
+            {
+                lines.Add(new(one.To, $"{(id == entry.Id ? "Evolves" : id == own.Id ? $"{Name(id)} evolves" : $"Then {Name(id)} evolves")} into {Name(one.To)}, {one.How}"));
+                After(one.To);
+            }
+        }
+        Before(own.Id);
+        After(own.Id);
+        return [.. lines];
+    }
+
     internal static PageLink[] Links(Dex dex, Entry entry) =>
     [
-        .. dex.OutOf(entry.Id).Select(one => new PageLink(one.From, $"Evolves from {dex.Find(one.From)!.Name}, {one.How}")),
-        .. dex.Into(entry.Id).Select(one => new PageLink(one.To, $"Evolves into {dex.Find(one.To)!.Name}, {one.How}")),
+        .. Evolutions(dex, entry),
         .. dex.Forms(entry.SpeciesId).Where(form => form.Id != entry.Id).Select(form => new PageLink(form.Id, $"{(form.IsDefault ? "Usual form" : "Other form")}: {form.Name}, {dex.TypeNames(form)}"))
     ];
 

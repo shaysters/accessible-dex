@@ -37,7 +37,8 @@ internal sealed record Generation(int Id, string Name, string Region);
 internal sealed record GameVersion(int Id, string Slug, string Name);
 
 /// <summary>Everything the app knows without going online.</summary>
-internal sealed record DexData(DateOnly Built, Generation[] Generations, PokemonType[] Types, TypeEffect[] Effects, Ability[] Abilities, GameVersion[] Versions,
+/// <param name="Format">Which version of the builder made it, see <see cref="DexBuilder.Format"/>.</param>
+internal sealed record DexData(int Format, DateOnly Built, Generation[] Generations, PokemonType[] Types, TypeEffect[] Effects, Ability[] Abilities, GameVersion[] Versions,
     Species[] Species, Entry[] Entries, Evolution[] Evolutions);
 
 /// <summary>The data with quick ways to look things up.</summary>
@@ -78,6 +79,19 @@ internal sealed class Dex
     internal string TypeNames(Entry entry, string between = " and ") => string.Join(between, entry.Types.Select(TypeName));
     internal IEnumerable<Evolution> Into(int id) => Data.Evolutions.Where(one => one.From == id);
     internal IEnumerable<Evolution> OutOf(int id) => Data.Evolutions.Where(one => one.To == id);
+
+    // Forms taken in battle, Mega and Gigantamax forms and totems do not evolve themselves. The page shows the evolutions of the form they belong to, the usual one unless it is named here.
+    private static readonly Dictionary<int, int> BelongsTo = new()
+    {
+        [10017] = 555, [10026] = 681, [10256] = 964, // Zen Darmanitan, Blade Aegislash, Hero Form Palafin
+        [10178] = 10177, [10228] = 10184, [10227] = 10191, [10326] = 10025, [10093] = 10092, [10149] = 10115, // Galarian Darmanitan, Low Key Toxtricity, Rapid Strike Urshifu, female Meowstic, Alolan Raticate, Alolan Marowak
+        [10296] = 10061 // Mega Floette comes from Eternal Floette, which does not evolve.
+    };
+
+    /// <summary>The form whose evolutions belong on this page, often the same one.</summary>
+    internal Entry Evolving(Entry entry) =>
+        BelongsTo.TryGetValue(entry.Id, out int id) && Find(id) is { } named ? named
+        : entry.Kind is FormKind.Mega or FormKind.Gigantamax || !entry.IsDefault && entry.Name.StartsWith("Totem ", StringComparison.Ordinal) ? forms[entry.SpeciesId].First(form => form.IsDefault) : entry;
 
     /// <summary>How much damage an attack of this type does, as a share of the normal damage.</summary>
     internal double Damage(int attack, IEnumerable<int> targets) =>
