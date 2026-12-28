@@ -10,6 +10,9 @@ internal sealed record Description(string Short, string Full);
 /// </summary>
 internal static class Descriptions
 {
+    /// <summary>Special modes of Koraidon and Miraidon that nobody has published a picture of.</summary>
+    internal static readonly int[] NoPicture = [10264, 10266, 10268, 10270];
+
     internal static Dictionary<int, Description> Load()
     {
         var all = new Dictionary<int, Description>();

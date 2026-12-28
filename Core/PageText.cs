@@ -30,7 +30,7 @@ internal static class PageText
         if (rank != "") Line(rank);
 
         Part("What it looks like");
-        if (picture == null) Line("This picture has not been described yet.");
+        if (picture == null) Line(Descriptions.NoPicture.Contains(entry.Id) ? "There is no picture of this form." : "This picture has not been described yet.");
         else { Line(picture.Short); Line(picture.Full); }
 
         Part("In battle");

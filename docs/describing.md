@@ -22,4 +22,4 @@ A block is `#number Short sentence.` on one line, then the fuller text on one li
 9. Everyday words, British spelling, short sentences. No "we see a picture of". No sentence that can be misheard: "It runs on one leg" sounds as if it has only one.
 10. When a detail is too small to judge, enlarge that part of the original picture. If it is still unclear, leave it out.
 
-Every description is compared with its picture a second time by somebody who did not write it. In Generation 1 that found mistakes in about 60 of 151.
+Every description is compared with its picture a second time by somebody who did not write it. That found mistakes in about 250 of 1,317, so never skip it. Afterwards, compare size words such as "small" and "huge" with the real height.

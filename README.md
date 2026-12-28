@@ -4,7 +4,7 @@ A Pokédex for blind and sighted people alike. "Dex for All" is a working title.
 
 It lists every Pokémon from Generation 1 to Generation 9, with their Mega, regional and other forms. Each one has a picture, a description of what it looks like, its cry, its types, what it is weak to and strong against, height, weight, abilities, stats, Pokédex entries, evolutions and forms. You can mark which ones you have seen, caught or like best.
 
-**Picture descriptions:** Generation 1 is done, numbers 1 to 151. The others say "This picture has not been described yet."
+**Picture descriptions:** every picture is described in our own words, and each description was compared with its picture a second time. Four special modes of Koraidon and Miraidon have no picture to describe. Pokémon that are added later say "This picture has not been described yet" until a new version of the app describes them.
 
 ## Starting
 

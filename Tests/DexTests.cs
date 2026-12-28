@@ -65,6 +65,11 @@ public class DexTests
             Assert.InRange(text.Short.Length, 20, 170);
             Assert.InRange(text.Full.Length, 120, 900);
         }
+        // Four modes of Koraidon and Miraidon have no picture. Everything else is described.
+        var described = Descriptions.Load();
+        Assert.Equal(Descriptions.NoPicture, Dex.Data.Entries.Select(one => one.Id).Where(id => !described.ContainsKey(id)).Order());
+        Assert.Contains("There is no picture of this form.", PageText.About(Dex, Dex.Find(10264)!, null));
+        Assert.Equal(described[10092], described[10093]);
         Assert.Throws<InvalidDataException>(() => Descriptions.Read("#1 Only one line.").ToArray());
         Assert.Equal((5, new Description("Short.", "Full one. More.")), Descriptions.Read("#5 Short.\r\nFull one.\r\nMore.\r\n\r\n").Single());
     }
